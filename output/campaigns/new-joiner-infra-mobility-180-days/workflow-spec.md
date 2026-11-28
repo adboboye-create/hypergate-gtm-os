@@ -1,6 +1,6 @@
 # Workflow spec: New in role, infrastructure and mobility, regulated organisations (180 days)
 
-**Status:** STRUCTURE-APPROVED 2026-11-20 · copy pending · no sends until legal, partner-region and facts.md sign-off and the 9 customer domains are filled
+**Status:** STRUCTURE-APPROVED 2026-11-20 · COPY-APPROVED 2026-11-28 · facts pending Hypergate approval · no sends until legal, partner-region and facts.md sign-off and the 9 customer domains are filled
 
 Built with `/build-workflow-spec`, section by section, each section approved by the user on 2026-11-20. It describes the play already built in Clay (workspace 1206365, workbook `wb_0too2hqE6A9WA6UQCp8`), with the changes the approved sections call for. Method: [workflow-anatomy.md](../../../knowledge-base/playbooks/workflow-anatomy.md). Related idea: #11 "New hire" in [campaign-strategy.md](../campaign-strategy.md) (Tier 2). Separate from [intune-migration-file-shares](../intune-migration-file-shares/workflow-spec.md).
 
@@ -184,4 +184,116 @@ A generic MDM or SSO vendor couldn't send either unchanged.
 - [x] Engine/ICP markers on every section
 - [x] Cadence & channel declared
 
-**Next:** bring the Clay build in line with sections 2 to 4 (list in the work log, 2026-11-20). Then `/campaign-copy` for cells A and B, after adding the NTLM claim to facts.md.
+**Next:** add the copy columns (cleaned job title, e1l1, e1l2, e2l1, LinkedIn DM, each guarded by `Ready to Contact?`) to the People table. Copy is approved below; facts F10 to F16 are pending Hypergate approval.
+
+---
+
+## Copy
+
+Written with `/campaign-copy`. Every claim traces to [facts.md](../../../context/messaging/facts.md) (Variant B, F10 to F16), which is a draft pending Hypergate approval. No customer names: none are authorized, so no social-proof line. Variables follow section 6. `{{start_month}}` and `{{segment}}` stay internal: the opener names the new role, never the start month (iron law 1).
+
+**Campaign:** New in role, infrastructure and mobility. **Register:** signal play, technical peer voice. **Spelling:** American until Hypergate confirms.
+
+**Build note:** `{{job_title}}` is the raw search title. Add a free cleaning formula before the copy formulas go into Clay, so titles like "Infrastructure Architect | Azure | Hybrid" don't break the opener.
+
+### Email 1 (day 1, new thread). Approved 2026-11-28
+
+**Subject** (static, same for both cells and the whole thread): `{sign-in on phones|kerberos on phones|phone sign-in and kerberos}`
+
+**Body**
+
+```
+{{first_name}},
+
+{{e1l1}}
+
+{{e1l2}}
+
+Hypergate {gives|brings} Android phones native Kerberos sign-in to your own Active Directory, like your Windows PCs, with no extra servers and no cloud broker.
+
+{Is phone sign-in part of what you're looking at?|Is sign-in on phones on your list?|Is phone sign-in something you're looking at?}
+
+{{sender_signature}}
+```
+
+**{{e1l1}}: the situation (dynamic, exhaustive on R1, no fallback)**
+- + A, R1 = `mobility`: "As the new {{job_title}} at {{company_name}}, you're probably taking a fresh look at how the phones are set up."
+- + B, R1 = `infrastructure`: "Coming into the {{job_title}} role at {{company_name}}, my guess is Microsoft's NTLM phase-out is already on your list."
+
+**{{e1l2}}: the gap (dynamic, exhaustive on R1, no fallback)**
+- + A, R1 = `mobility`: "If they run Android Enterprise, I'd guess staff type their domain password into each app, since it has no built-in Kerberos sign-in."
+- + B, R1 = `infrastructure`: "On phones, NTLM was often how staff reached on-prem SharePoint and file shares, and Android Enterprise has no built-in Kerberos sign-in to take its place."
+
+Facts used: Variant B (verbatim), F10, F15, F16. Word counts: A 76, B 79.
+
+### Email 2 (day 4, same thread). Approved 2026-11-28
+
+**Subject:** `Re:` + the Email 1 subject (unchanged).
+
+**Body**
+
+```
+{{first_name}},
+
+{{e2l1}}
+
+{The sign-in itself goes|Sign-in then goes} straight to your own domain controllers, with no Entra ID or Application Proxy in the path.
+
+{Does that match how your domain is set up?|Is that close to how your domain is set up?|Would that fit how your domain is set up?}
+
+{{sender_signature}}
+```
+
+**{{e2l1}}: new detail per cell (dynamic, exhaustive on R1, no fallback)**
+- + A, R1 = `mobility`: "Whichever EMM manages the phones today, that's where Hypergate is set up."
+- + B, R1 = `infrastructure`: "Since the October 2026 Windows update, NTLMv1 sign-in is blocked by default, and Hypergate keeps phones on Kerberos instead."
+
+Facts used: F11 (A), F14 (B), F12 and F13 (static line). Word counts: A 39, B 47.
+
+### Email 3 (day 10, same thread). Approved 2026-11-28
+
+**Subject:** `Re:` + the Email 1 subject (unchanged).
+
+**Body** (static, same for both cells, spintax on every line)
+
+```
+{{first_name}},
+
+{This is my last note on this.|I'll stop here after this one.|Last one from me on this.}
+
+{If fit is the open question, Hypergate tests it with you on your own devices.|If you're unsure it fits your phones, Hypergate tests it with you on your own devices.}
+
+{If sign-in on phones sits with someone else at {{company_name}}, who should I ask?|If someone else owns phone sign-in at {{company_name}}, who would that be?}
+
+{{sender_signature}}
+```
+
+Facts used: F9, shortened to "on your own devices" (its "and shares" tail is Files-specific; the FAQ source is product-neutral). Word counts: 36 to 40.
+
+### LinkedIn. Approved 2026-11-28
+
+**Connection request (day 2):** empty, no note.
+
+**DM (day 7, only if connected):** one sentence, dynamic on R1, no spintax, no link, no signature. It never refers to the emails, because LinkedIn-only rows (Canada, public sector, no sendable email) get it too.
+- + A, R1 = `mobility`: "{{first_name}}, is sign-in on the Android phones something you plan to change at {{company_name}}, or is it staying as it is?"
+- + B, R1 = `infrastructure`: "{{first_name}}, with NTLM on its way out, are the phones at {{company_name}} part of that plan, or handled separately?"
+
+One DM only, per section 7 cadence. No DM 2.
+
+### Sample: cell A, Email 1 as received
+
+> **Subject:** sign-in on phones
+>
+> Sam,
+>
+> As the new Mobility Manager at Acme Bank, you're probably taking a fresh look at how the phones are set up.
+>
+> If they run Android Enterprise, I'd guess staff type their domain password into each app, since it has no built-in Kerberos sign-in.
+>
+> Hypergate gives Android phones native Kerberos sign-in to your own Active Directory, like your Windows PCs, with no extra servers and no cloud broker.
+>
+> Is phone sign-in part of what you're looking at?
+>
+> {{sender_signature}}
+
+(Sam and Acme Bank are illustrative values, not a real lead.)

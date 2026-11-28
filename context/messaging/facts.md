@@ -4,7 +4,7 @@
 
 This file is the ONLY source of names, numbers and claims for prospect-facing copy (`/campaign-copy` FACTS GATE). Anything not listed here renders as `{{placeholder}}` in copy, never from memory and never invented.
 
-**Last updated:** 2026-11-13 by Claude (draft from `context/docs/research/`), for review by the Hypergate GTM owner.
+**Last updated:** 2026-11-28 by Claude: added F10 to F16 (Authenticator and NTLM claims for the new-joiner play), all pending. Previous: 2026-11-13 draft from `context/docs/research/`, for review by the Hypergate GTM owner.
 
 ---
 
@@ -41,6 +41,13 @@ Product one-liner (context, not copy): Kerberos SSO and on-prem file access for 
 | F7 | Intune app exists | "there's a version built for Intune (Hypergate Files for Intune)" | Google Play listing "Hypergate Files for Intune", package com.hypergate.files.intune ([company.md §2.2](../docs/research/company.md)) | pending |
 | F8 | Swiss company | "Hypergate is built by Papers AG in Zug, Switzerland" | https://hypergate.com/about-us/ ([CLAUDE.md](../../CLAUDE.md)) | pending |
 | F9 | Compatibility tested with the customer | "Hypergate tests it with you on your own devices and shares" | FAQ: "just contact us and we will test it together with you." (https://hypergate.com/faq/, via [personas.md §1 Objections](../icp/personas.md) and [voice.md §6](../docs/research/voice.md)) | pending |
+| F10 | Android Enterprise has no built-in Kerberos SSO | "Android Enterprise has no built-in Kerberos sign-in" | "Enable SSO specifically with Android Enterprise, which is otherwise not available." (https://hypergate.com/authenticator-sso/, [company.md §2.1](../docs/research/company.md)) | pending |
+| F11 | Configured from the customer's EMM | "set up from the EMM you already run" | "Configuration is minimal and managed through an MDM" (https://hypergate.com/authenticator-sso/); "Configurable through your EMM" (https://hypergate.com/why-hypergate/), both via [company.md](../docs/research/company.md) | pending |
+| F12 | Talks straight to the domain controllers | "connects straight to your own domain controllers, the way your Windows PCs do" | "It uses native Kerberos protocols, like your domain-joined Windows clients, and connects directly to existing Domain Controllers." (https://hypergate.com/authenticator-sso/, [company.md §3](../docs/research/company.md)) | pending |
+| F13 | No cloud identity broker | "no Entra ID or Application Proxy in the path" | "There is no requirement for Microsoft Entra ID, Microsoft Application Proxy, or any other cloud identity provider." (https://hypergate.com/mobile-sso-without-cloud-broker/, [competitors.md §1](../docs/research/competitors.md)) | pending |
+| F14 | NTLMv1 SSO blocked by default since October 2026 | "Since the October 2026 Windows update, NTLMv1 sign-in is blocked by default" | Microsoft KB5066470: from the October 13, 2026 security update, BlockNtlmv1SSO defaults to Enforce on Windows 11 24H2 to 26H2 and Windows Server 2025 (https://support.microsoft.com/kb/5066470, [market.md §1.2](../docs/research/market.md)) | pending |
+| F15 | Microsoft plans to disable network NTLM by default | "Microsoft plans to turn network NTLM off by default" (no date: Microsoft gives none, and says timelines may change) | "Network NTLM will be disabled by default." in "the next major Windows Server release" (https://techcommunity.microsoft.com/blog/windows-itpro-blog/advancing-windows-security-disabling-ntlm-by-default/4489526, [market.md §1.1](../docs/research/market.md)) | pending |
+| F16 | NTLM was the mobile path to on-prem resources | "on phones, NTLM was often how people reached on-prem SharePoint, file shares and intranet apps" (Hypergate's view; never asserted about the prospect) | Hypergate blog, 2026-06-25: "On Android and iOS, NTLM was often the actual path to on-prem SharePoint, file shares, and internal web apps." (https://hypergate.com/blog/disable-ntlm-mobile-devices/, [signals.md S5](../docs/research/signals.md)) | pending |
 
 **Formatting rules for proof**
 - Write "Hypergate" and "Hypergate Files", never "hypergate.com" (domains turn into links).

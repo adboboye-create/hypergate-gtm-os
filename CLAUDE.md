@@ -26,7 +26,7 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
   - `context/positioning/competitors.md`: competitor table, where Hypergate wins and loses, how to respond.
 - `context/messaging/`: approved value props, proof points and message house. Read before writing any copy.
   - `context/messaging/messaging.md`: core message, four pillars with proof, angle per persona, words to use and avoid. Draft, not yet approved.
-  - `context/messaging/facts.md`: the only source of names and claims for copy (`/campaign-copy` facts gate). Draft v0.1: 8 sourced Files claims, no approved customer names, sender unknown. Needs Hypergate approval.
+  - `context/messaging/facts.md`: the only source of names and claims for copy (`/campaign-copy` facts gate). Draft v0.1: 16 sourced claims (F1 to F9 Files, F10 to F16 Authenticator and NTLM), no approved customer names, sender unknown. Needs Hypergate approval.
 - `context/brand-kit/`: voice, tone, visual rules and assets. Read before producing anything customer facing.
   - `context/brand-kit/brand.md`: tone of voice and key phrases from Hypergate's own copy. Visual rules not researched.
 - `context/docs/`: GTM system design, decision memos and customer stories.
@@ -50,6 +50,7 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
 - `output/campaigns/`: finished and draft campaign deliverables, one folder per campaign. Read when reusing or iterating on past work.
   - `output/campaigns/campaign-strategy.md`: 19 ranked outbound campaign ideas from `/campaign-strategy`, with mother intent, tier, signal source, angle, volume band and difficulty.
   - `output/campaigns/intune-migration-file-shares/workflow-spec.md`: workflow spec for idea #1 (Intune migration job posts, Files-led), from `/build-workflow-spec`: mother intent, inclusion/exclusion, sources, signals, 5-cell routing matrix with angles, variables, cadence, plus approved copy (3 emails, LinkedIn DM). COPY-APPROVED; facts pending Hypergate approval.
+  - `output/campaigns/new-joiner-infra-mobility-180-days/workflow-spec.md`: workflow spec for the play built in Clay (new in role, infrastructure and mobility, 180 days): 2 cells (A Mobility, B Infrastructure), plus approved copy (3 emails, LinkedIn DM). COPY-APPROVED 2026-11-28; facts pending Hypergate approval. Clay build guide and results in `clay-build/`.
 - `tools/`: scripts and notes on tool integrations. Read before automating anything.
   - `tools/sequencer-comparison.md`: EmailBison vs Instantly vs PlusVibe, with recommendation.
   - `tools/rex/`, `tools/crawl4ai/`, `tools/agent-browser/`: see Tools below.
