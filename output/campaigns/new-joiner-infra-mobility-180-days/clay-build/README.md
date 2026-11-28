@@ -1,6 +1,6 @@
 # Clay build: New in role, infrastructure and mobility (180 days)
 
-Spec: [../workflow-spec.md](../workflow-spec.md) (STRUCTURE-APPROVED 2026-11-20, copy pending). Build guide: [new-joiner-infra-mobility-180-days-clay-build-guide.md](new-joiner-infra-mobility-180-days-clay-build-guide.md). Diagram: [new-joiner-infra-mobility-180-days-clay-flow.png](new-joiner-infra-mobility-180-days-clay-flow.png).
+Spec: [../workflow-spec.md](../workflow-spec.md) (STRUCTURE-APPROVED 2026-11-20, COPY-APPROVED 2026-11-28; facts pending Hypergate approval). Build guide: [new-joiner-infra-mobility-180-days-clay-build-guide.md](new-joiner-infra-mobility-180-days-clay-build-guide.md). Diagram: [new-joiner-infra-mobility-180-days-clay-flow.png](new-joiner-infra-mobility-180-days-clay-flow.png).
 
 ## Clay links
 
@@ -42,6 +42,10 @@ flowchart LR
 - Third pull (2026-11-24): after reloading all 126 people, 2 new people entered the segment. The live trigger did not start runs within about 5 minutes, so the published version was run on them by hand (`runs test --audience-segment --live`): 1 not found, 1 not verified. Whether segment entry caused by another workflow's write fires the trigger is unconfirmed.
 
 The links need a login to the Clay workspace. Workbook and table links are built from the IDs Clay returned; if one doesn't open, use the folder link.
+
+## Copy columns (added 2026-11-28)
+
+Six free formula columns in the People group **Copy**: `Clean Job Title`, `Clean Company`, `E1L1`, `E1L2`, `E2L1`, `LinkedIn DM`. Wording is verbatim from the approved copy in [../workflow-spec.md](../workflow-spec.md); spintax and static lines stay in the sequencer. Each is blank unless `Ready to Contact` is true. Checked on 2026-11-28: filled on 53 of 53 Ready to Contact rows (A 8, B 45), blank on the other 73, 0 credits. Details and 3 rows to look at before sending: build guide Part 10.
 
 ## Current totals (read from Clay on 2026-11-24, all rows, after the third pull)
 
@@ -136,6 +140,6 @@ The cost per contactable person is high because the first run (2026-11-19) enric
 - Cell A now has 6 contacts, after the mobility titles were added.
 - One AI answer was wrong ("MDM & RDM Analyst" passed as mobile_endpoint). A prompt rule now treats MDM next to data words as master data; the row re-ran as not_relevant and is dropped.
 - The email waterfall now skips public-sector rows, whose email is held until legal answers.
-- Nothing has been sent. Blockers: legal sign-off, partner-region decision, facts.md approval, the 9 customer domains, copy (pending), sequencer choice.
+- Nothing has been sent. Blockers: legal sign-off, partner-region decision, facts.md approval, the 9 customer domains, sequencer choice. Copy was approved on 2026-11-28 and its line formulas are in the People table (see Copy columns below).
 
 Full history: `work-log/2026-W47.md` (entries from 2026-11-20).

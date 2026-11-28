@@ -184,7 +184,7 @@ A generic MDM or SSO vendor couldn't send either unchanged.
 - [x] Engine/ICP markers on every section
 - [x] Cadence & channel declared
 
-**Next:** add the copy columns (cleaned job title, e1l1, e1l2, e2l1, LinkedIn DM, each guarded by `Ready to Contact?`) to the People table. Copy is approved below; facts F10 to F16 are pending Hypergate approval.
+**Next:** copy columns built in the People table on 2026-11-28 (`Clean Job Title`, `Clean Company`, `E1L1`, `E1L2`, `E2L1`, `LinkedIn DM`, each blank unless `Ready to Contact` is true; build guide Part 10). Facts F10 to F16 are pending Hypergate approval; nothing sends until the status-line blockers clear.
 
 ---
 

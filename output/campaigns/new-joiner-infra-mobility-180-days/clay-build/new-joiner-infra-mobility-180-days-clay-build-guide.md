@@ -6,7 +6,7 @@ A step-by-step guide to building [`workflow-spec.md`](../workflow-spec.md) in Cl
 
 > **This build already exists** in Clay (workspace 1206365, workbook `Hypergate · New joiner infra and mobility (180 days)`, links and results in [README.md](README.md)). It was brought in line with the spec on 2026-11-20. The column names below are the real ones in that workbook, so you can use this guide to rebuild it, audit it, or extend it.
 
-> **Nothing sends yet.** The spec's status line says no sends until legal signs off the compliance brief, Hypergate sales answers the partner-region memo, Hypergate approves `facts.md`, and the 9 customer domains in the Exclusions table are filled. Copy is still pending (`/campaign-copy` hasn't run), so this guide has no copy-line formulas yet.
+> **Nothing sends yet.** The spec's status line says no sends until legal signs off the compliance brief, Hypergate sales answers the partner-region memo, Hypergate approves `facts.md`, and the 9 customer domains in the Exclusions table are filled. Copy is approved (COPY-APPROVED 2026-11-28) and its line formulas are in the People table (Part 10); facts F10 to F16 are still pending Hypergate approval.
 
 ---
 
@@ -25,7 +25,7 @@ A step-by-step guide to building [`workflow-spec.md`](../workflow-spec.md) in Cl
 - [Part 7. Pick at most 2 people per company](#part-7-pick-at-most-2-people-per-company)
 - [Part 8. Route each person to a cell](#part-8-route-each-person-to-a-cell)
 - [Part 9. Find and verify the work email](#part-9-find-and-verify-the-work-email)
-- [Part 10. Copy lines (not yet)](#part-10-copy-lines-not-yet)
+- [Part 10. Copy lines](#part-10-copy-lines)
 - [Part 11. Views and column groups](#part-11-views-and-column-groups)
 - [Part 12. Sequencer and LinkedIn queue (build it, don't run it)](#part-12-sequencer-and-linkedin-queue)
 - [What it costs](#what-it-costs)
@@ -473,11 +473,25 @@ A plain **date** column. A formula can't read when a cell ran, so fill it on eac
 
 ---
 
-## Part 10. Copy lines (not yet)
+## Part 10. Copy lines
 
-The spec's status is **copy pending**. `/campaign-copy` writes the copy for cells A and B, after the NTLM claim (cell B) is added to `facts.md` as pending Hypergate approval. When it's done, each approved line becomes a formula column that starts with `!{{Ready to Contact?}} ? "" :`, with wording copied verbatim from the spec. Spintax stays in the sequencer.
+Built on 2026-11-28 with `tools/rex`, after `/campaign-copy` approved the copy (spec section Copy). Six free formula columns in the People group **Copy**, wording copied verbatim from the spec. Spintax, the static lines and `{{sender_signature}}` stay in the sequencer; only the dynamic lines live in Clay.
 
-Variables already available for copy (spec section 6): `First Name`, `Company`, `Job Title`, `Start Date` (for `{{start_month}}`), `Segment`. Add a cleaned company name (strip Inc, Ltd, AG, GmbH and the rest of the spec's list) when copy needs it.
+| Column | Spec variable | What it does |
+|---|---|---|
+| `Clean Job Title` | `{{job_title}}` | `Job Title` cut at the first pipe, spaced dash or bracket, with a trailing level removed ("Level 2", "I", "II", "1"). Example: "Senior Enterprise Architect \| Generative AI & Emerging Technologies" becomes "Senior Enterprise Architect" |
+| `Clean Company` | `{{company_name}}` | `Company` cut at the first pipe or spaced dash, a trailing bracket removed, then one legal ending removed at the end only (spec section 6 list) and a trailing comma. Example: "Export Development Canada \| Exportation et développement Canada" becomes "Export Development Canada" |
+| `E1L1` | `{{e1l1}}` | Email 1 situation line. Cell A if `R1 Role Group` = mobility, cell B if infrastructure |
+| `E1L2` | `{{e1l2}}` | Email 1 gap line, per cell |
+| `E2L1` | `{{e2l1}}` | Email 2 new-detail line, per cell |
+| `LinkedIn DM` | DM, day 7 | One sentence per cell, with `First Name` and `Clean Company` |
+
+Every copy column is blank unless `Ready to Contact` is true (and, for the lines that use them, the cleaned title, company or first name is filled). Check on 2026-11-28: all 6 columns filled on 53 of 53 Ready to Contact rows (A 8, B 45) and blank on the other 73. 0 credits. The columns show in the Ready to send and LinkedIn queue views.
+
+Rows to look at before sending (outputs of the approved rules, not errors):
+- "The Citation Group" becomes "The Citation" (the spec list strips "Group"), so the opener reads "at The Citation".
+- "Senior endpoint Engineer l" becomes "Senior endpoint Engineer" (lower-case "endpoint" comes from LinkedIn).
+- First name "W." gives a DM starting "W., with NTLM…".
 
 ---
 
@@ -519,7 +533,7 @@ People: **Person (from search)** · **Company facts** · **Gates (free)** · **A
 
 ## Part 12. Sequencer and LinkedIn queue
 
-**Build nothing that sends.** Blockers: legal sign-off, the partner-region decision, `facts.md` approval, the 9 customer domains, copy (pending), the sending entity for `{{sender_signature}}`, and the sequencer choice (EmailBison recommended if it confirms EU-only hosting and its DPA, otherwise Instantly: [tools/sequencer-comparison.md](../../../../tools/sequencer-comparison.md)).
+**Build nothing that sends.** Blockers: legal sign-off, the partner-region decision, `facts.md` approval, the 9 customer domains, the sending entity for `{{sender_signature}}`, and the sequencer choice (EmailBison recommended if it confirms EU-only hosting and its DPA, otherwise Instantly: [tools/sequencer-comparison.md](../../../../tools/sequencer-comparison.md)).
 
 When those are cleared:
 1. Create the campaign in the sequencer, **paused**, with the copy from `/campaign-copy` and the compliance footer (entity, postal address, unsubscribe, privacy-notice link; compliance brief section 12.3).
@@ -611,6 +625,7 @@ Found while writing this guide. Update [`workflow-spec.md`](../workflow-spec.md)
 7. **Column names:** done on 2026-11-20. Each waterfall step is now named by position and provider (`Find Email 1 (Icypeas)`, `Verify 1 (Findymail)` and so on), the lookups are `Exclusion Lookup` and `Company Lookup`, and Send table data is `Send to Companies`.
 8. **Section 2, search changes (partly done 2026-11-24):** law industries and France added to the live search; 39 new people appended. The United States (234 matches in the free preview) is still to pull, as a capped batch.
 11. **Renamed columns broke 3 lookup formulas (fixed 2026-11-24):** the 2026-11-20 readability pass dropped the `?` from Companies and People column names, but People `Company Gates Pass` and `Public Sector` still read `"Company Gates Pass?"` / `"G7 Public Sector?"` from the lookup, and Companies `Chosen Contacts` read `"Candidate OK?"`. Old rows kept their pre-rename values; any refresh would have blanked them, and a blank Public Sector counts as not public sector. All three now read the current names; a full refresh left every old row's values unchanged. Note: formulas and plain-English lines elsewhere in this guide still show the older `?` names.
+15. **Copy columns (added 2026-11-28, free):** spec section 6 maps `{{e1l1}}`, `{{e1l2}}` and the cleaned `{{company_name}}` to formula columns, and the copy's build note asks for a cleaned `{{job_title}}`. Six columns added in the new People group Copy (Part 10). No spec change needed.
 14. **C2 Start Month was never built (added 2026-11-24, free):** spec section 4 defines C2 (month name of `Start Date`, the `{{start_month}}` copy variable, never routes). New People formula `C2 Start Month` in the Company facts group next to `Segment` (C1): month name from the `YYYY-MM` start date, blank if missing. All 126 rows filled (June to November). Every spec read in section 4 now has a column.
 13. **Run conditions and a recorded "not found" (added 2026-11-24, free):** `Company Lookup` now runs only when the search row has a company domain, and Companies `People Found` only when `Company Domain` is filled, so every action column has a run condition. New People formula `Email Result` (Email checks group): "found (verified)" if `Work Email` is filled; "not found" if Ready to Contact, email market and not public sector but no email came back; otherwise "not run (not eligible for email)". It assumes the waterfall has run on every eligible row, which the build does after each pull.
 12. **R1 missed singular titles (fixed 2026-11-24):** `systems engineer` didn't match "System Engineer" (common in CH and DE) and `end user computing` didn't match "End-User Computing". Now `systems? engineer` and `end[- ]user computing`. Old rows' role groups unchanged.
