@@ -105,7 +105,7 @@ Known gap: no owner was set by the workflow. The 40 Clay-imported contacts got A
 | Expected | Actual |
 |---|---|
 | 41 qualify | 41 at MQL with `ICP Fit Updated` = Meets Criteria; lifecycle history source: Workflow `Hypergate ·Clay Lead Qualification → MQL` (e.g. Zaheer Ahmed, Charlie Kay) |
-| 6 fail | Matt Towey, James Richards, Jitendra Sindhi, Jason Amankwa, Harry B. at Lead, Doesn't meet criteria. Konrad Hosemann: same, but see the Workflow 2 defect above |
+| 6 fail | Matt Towey, James Richards, Jitendra Sindhi, Jason Amankwa, Harry B. at Lead, Doesn't meet criteria. Konrad Hosemann: same, but see the Workflow 2 known gap above |
 | 1 needs review | Rajan Grewal at Lead, Needs review |
 | Owner, task, due date | 41 tasks "Send Email 1 or LinkedIn Connect (new-joiner)", owner Adeyemi Boboye, due 2026-12-02, not started |
 
