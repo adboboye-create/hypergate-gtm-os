@@ -1,6 +1,6 @@
 # Buyer-led pipeline: new-joiner play (HubSpot)
 
-**Status:** v0.1, written 2026-11-29, before the HubSpot workflow was built. Owner: Adeyemi Boboye (HubSpot owner ID 80559869).
+**Status:** v0.2. Rule written 2026-11-29 before the HubSpot workflow was built; results added 2026-11-30. Owner: Adeyemi Boboye (HubSpot owner ID 80559869).
 
 Scope: contacts from the new-joiner play (new in role, infrastructure and mobility, 180 days). Spec: [workflow-spec.md](../../output/campaigns/new-joiner-infra-mobility-180-days/workflow-spec.md). Portal: HubSpot, EU1.
 
@@ -11,7 +11,7 @@ Every stage is defined by something true about the buyer or something the buyer 
 | Stage (HubSpot lifecycle) | What must be true | Who or what moves it | Evidence in HubSpot |
 |---|---|---|---|
 | **Lead** | The person is in HubSpot from the new-joiner play, with the raw qualification fields from Clay (`Role group` known) | Import from Clay (work log 2026-11-27 and 2026-11-29) | `Role start date`, `Role group`, `Role focus (AI)`, `Clay list checks passed`, `Company size`, `Industry`, `Country/Region` |
-| **Marketing Qualified Lead** | Passes all 7 HubSpot checks of the rule below | **Workflow** `Hypergate · New-joiner · Lead to MQL` | Lifecycle history shows the workflow as the source; owner set; task created |
+| **Marketing Qualified Lead** | Passes all 7 HubSpot checks of the rule below | **Workflow** `Hypergate ·Clay Lead Qualification → MQL` | Lifecycle history shows the workflow as the source; owner set; task created |
 | **Sales Qualified Lead** | The buyer replied with interest or a question, or accepted the LinkedIn request and replied | Contact owner (manual for now) | Logged email or LinkedIn reply on the timeline |
 | **Opportunity** | A meeting was held and three things are confirmed: managed Android or iOS on an EMM, on-prem or hybrid Active Directory, and a real SSO or on-prem file access need | Contact owner, plus a deal is created | Meeting logged; deal associated |
 | **Customer** | Contract signed | Deal closed won | Closed-won deal |
@@ -79,7 +79,9 @@ The workflow writes the result to `ICP Fit Updated`:
 
 **These amounts are illustrative, not Hypergate prices** (pricing and pricing unit unknown, icp.md open question 1). Formula: typical headcount (350 / 750 / 3,000) × 30% of staff on managed mobile devices × USD 5 per user per month × 12. Both the 30% and the USD 5 are assumptions. Replace with real figures when Hypergate provides them.
 
-Tested 2026-11-30 on Charlie Kay (501-1,000): one deal, Discovery Held, linked to contact and company, contact moved to Opportunity.
+Tested 2026-11-30 on Charlie Kay (501-1,000): one deal, Discovery Held, linked to contact and company, contact moved to Opportunity. No reply was logged first, so this is a stage test, not a real SQL.
+
+**Known gap (2026-11-30):** the trigger does not check fit. Konrad Hosemann (Germany, Doesn't meet criteria) was set to SQL by hand and the workflow made him an Opportunity with deal "Solaris SE" (ID 549766086882, USD 6,300). The user first chose to keep this as is; later the same day, on "fix it yourself", Konrad's lifecycle was set back to Lead through the MCP. The Solaris SE deal still exists and the trigger is unchanged. Recommended fix in the HubSpot UI: add `ICP Fit Updated` is Meets Criteria to the trigger, and delete the Solaris SE deal (the HubSpot MCP cannot delete).
 
 ## Test records (in HubSpot since 2026-11-29)
 
@@ -96,7 +98,18 @@ Tested 2026-11-30 on Charlie Kay (501-1,000): one deal, Discovery Held, linked t
 | Harry B. | Clay list checks = False (3rd person at the company) | Doesn't meet criteria |
 | Rajan Grewal | Role focus = unclear | Needs review |
 
-Known gap: the 40 Clay-imported contacts were created with Adeyemi Boboye as owner (HubSpot's default), so on those the owner was not set by the workflow. The 8 samples have no owner.
+Known gap: no owner was set by the workflow. The 40 Clay-imported contacts got Adeyemi Boboye as owner at import (HubSpot's default), and the 8 samples were given the same owner by hand in the CRM on 2026-11-28. The workflow's owner step re-set the same value.
+
+### Results (checked 2026-11-30 through the HubSpot MCP)
+
+| Expected | Actual |
+|---|---|
+| 41 qualify | 41 at MQL with `ICP Fit Updated` = Meets Criteria; lifecycle history source: Workflow `Hypergate ·Clay Lead Qualification → MQL` (e.g. Zaheer Ahmed, Charlie Kay) |
+| 6 fail | Matt Towey, James Richards, Jitendra Sindhi, Jason Amankwa, Harry B. at Lead, Doesn't meet criteria. Konrad Hosemann: same, but see the Workflow 2 defect above |
+| 1 needs review | Rajan Grewal at Lead, Needs review |
+| Owner, task, due date | 41 tasks "Send Email 1 or LinkedIn Connect (new-joiner)", owner Adeyemi Boboye, due 2026-12-02, not started |
+
+Side effect of the earlier copy `Hypergate ·Clay Lead → MQL`: it ran first and set qualifying contacts (e.g. Zaheer Ahmed, Charlie Kay) to Needs review; the live workflow then corrected them. Switch the earlier copy off.
 
 ## Next action
 
