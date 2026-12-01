@@ -1,0 +1,32 @@
+# Clay to Sheet: lead routing
+
+File: `clay-to-sheet.json`. Status: built 2026-12-01, not imported. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below).
+
+## Trigger
+
+Webhook, POST, path `clay-leads`. Clay sends one row per request with exactly these fields: `first_name`, `last_name`, `job_title`, `company`, `email`, `linkedin_url`, `fit_score`.
+
+## Steps
+
+1. **Keep Clay fields:** keeps only the 7 fields, trimmed text, from the request body.
+2. **Missing data?:** if `fit_score`, `email` or `company` is empty, or `fit_score` is not a number, the row goes to review. No score is guessed.
+3. **Score 70 or higher?:** `fit_score` 70 or more is hot; anything lower is other.
+4. **Route: review / hot / other:** sets `route` and a short `reasons` text.
+5. **Leads sheet: review / hot / other:** each route appends its row to the `Leads` tab (columns: the 7 fields, `route`, `reasons`).
+
+## Before import
+
+- Credentials: a Google Sheets credential in n8n, chosen on the 3 sheet nodes. None is stored in the file.
+- Sheet: pick the spreadsheet on the 3 sheet nodes (left empty on purpose). The `Leads` tab needs a header row: first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons.
+- `fit_score` is not defined yet: Clay has yes/no gates, not a 0 to 100 score. Until Clay sends one, rows without it go to review.
+- Import inactive. Ask before activating or test-sending real Clay rows (CLAUDE.md rule 4).
+
+## Validation warnings left open
+
+- Spreadsheet has no display name (set when you pick it in n8n).
+- No error handling (`onError`) on the webhook and sheet nodes, and no custom webhook response (it answers 200 on receipt).
+- Sheet nodes: consider setting the value input mode.
+
+## n8n workflow ID
+
+Not imported yet.
