@@ -1,6 +1,6 @@
 # Clay to Sheet: lead routing
 
-File: `clay-to-sheet.json`. Status: built 2026-12-01, not imported. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below).
+File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01, saved, not published. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
 
 ## Trigger
 
@@ -27,6 +27,19 @@ Webhook, POST, path `clay-leads`. Clay sends one row per request with exactly th
 - No error handling (`onError`) on the webhook and sheet nodes, and no custom webhook response (it answers 200 on receipt).
 - Sheet nodes: consider setting the value input mode.
 
+## Test (2026-12-01, n8n test URL, fake data)
+
+| Sent | Expected | Result in `Leads` tab |
+|---|---|---|
+| fit_score 85, all fields | hot | hot, "fit_score 85 is 70 or higher" |
+| fit_score 40, all fields | other | other, "fit_score 40 is below 70" |
+| fit_score 90, email empty | review | review, "Missing or invalid: email" |
+| fit_score "high" | review | review, "Missing or invalid: fit_score not a number" |
+
+All 4 passed. Found: a header typed `linkedIn_url` did not match, so n8n added a new `linkedin_url` column (auto-map inserts unmatched fields as new columns). Headers must match the field names exactly.
+
+Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n, not stored in this file).
+
 ## n8n workflow ID
 
-Not imported yet.
+Not recorded yet.
