@@ -9,7 +9,8 @@ Not connected yet. To confirm with the user:
 - Instance: n8n Cloud or self-hosted, and its base URL: unknown.
 - API access: an n8n API key (n8n > Settings > n8n API > Create an API key): not set.
 - Credentials already set up in n8n (HubSpot, Clay webhooks, Slack, Gmail and so on): unknown.
-- n8n-mcp (https://github.com/czlonkowski/n8n-mcp) added 2026-12-01 at local scope (`~/.claude.json`, not in Git), `npx -y n8n-mcp@2.104.2`, no API URL or key: node docs and `validate_workflow` only. n8n-skills not installed yet.
+- n8n-mcp (https://github.com/czlonkowski/n8n-mcp) added 2026-12-01 at local scope (`~/.claude.json`, not in Git), `npx -y n8n-mcp@2.104.2`, no API URL or key: node docs and `validate_workflow` only. Tools load in chat after a Claude Code restart.
+- n8n-skills (https://github.com/czlonkowski/n8n-skills, commit ecdeca6, MIT) copied 2026-12-01 into `.claude/skills/` (15 skills, `n8n-*` and `using-n8n-mcp-skills`). Manual copy, so the plugin's hooks and session-start router don't run; the skills trigger on their descriptions. Its hosted MCP (`api.n8n-mcp.com`) was not added. Licence and notices: `n8n-skills-license/`. The two `.env.*.example` templates in `n8n-self-hosting/assets/` are ignored by Git (`.gitignore` rule `.env.*`). To update: re-clone and copy `skills/` again.
 
 ## Setup
 

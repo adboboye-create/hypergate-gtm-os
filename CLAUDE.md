@@ -79,6 +79,7 @@ From `bolaji-ships/gtm-starter-kit`. Method docs they read live in `knowledge-ba
 - Clay builds (use `tools/rex`): `/clay-build-plan` (step-by-step build guide and flow diagram from a workflow spec, no Clay access), `/build-clay`, `/prompt-builder`, then `/campaign-contract`, `/design-clay-table-json`, `/import-clay-table`, `/save-clay-schema`.
 - Clay costs and data: `/calculate-costs`, `/workspace-cost-audit`, `/export-tables`. Pre-launch check: `/campaign-qa`.
 - Research and deliverability: `/crawl4ai`, `/agent-browser`, `/inbox-placement-test`.
+- n8n (from `czlonkowski/n8n-skills`, see `tools/n8n/README.md`): 15 `n8n-*` skills plus `using-n8n-mcp-skills`, for building and validating n8n workflows with the `n8n-mcp` server.
 
 ## Tools
 
