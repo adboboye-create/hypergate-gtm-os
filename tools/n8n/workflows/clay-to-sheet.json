@@ -5,10 +5,11 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "clay-leads",
+        "authentication": "headerAuth",
         "responseMode": "onReceived",
         "options": {}
       },
-      "id": "84387cd9-6b21-467c-8825-cd1e443ac23a",
+      "id": "61002027-cc70-4a90-963b-c5800852e570",
       "name": "Clay webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
@@ -16,50 +17,50 @@
         0,
         300
       ],
-      "webhookId": "9b4fba3c-1efd-4801-86b8-a100228e7fb0"
+      "webhookId": "f99d471f-ede7-4799-9ec8-e2deea96143f"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "d2d2df52-a4a9-423c-9eed-8648130684a5",
+              "id": "29686a75-578d-43d1-9df0-ab3be0f4d785",
               "name": "first_name",
               "type": "string",
               "value": "={{ String($json.body.first_name ?? '').trim() }}"
             },
             {
-              "id": "a03f637b-98c6-4762-820d-efedcbb524da",
+              "id": "f87d0873-4ba9-4782-88b0-a80e5d4e5ba4",
               "name": "last_name",
               "type": "string",
               "value": "={{ String($json.body.last_name ?? '').trim() }}"
             },
             {
-              "id": "77fa79bb-b88b-4892-b443-feb1022d68ed",
+              "id": "b1d6dd6c-f8d2-47b6-b812-9f32ae046116",
               "name": "job_title",
               "type": "string",
               "value": "={{ String($json.body.job_title ?? '').trim() }}"
             },
             {
-              "id": "9b19be71-5100-42d0-9b91-df8d4ef0cb8f",
+              "id": "35d0569b-6693-4e91-ac66-01ee87bf0cd8",
               "name": "company",
               "type": "string",
               "value": "={{ String($json.body.company ?? '').trim() }}"
             },
             {
-              "id": "55d0674d-96e8-4540-b80d-61a59498da4c",
+              "id": "b292f3d3-2f09-4087-98e8-cf39626bfad1",
               "name": "email",
               "type": "string",
               "value": "={{ String($json.body.email ?? '').trim() }}"
             },
             {
-              "id": "83352cfb-d506-4e51-bef9-b15b0f5cc9fe",
+              "id": "63d0d33c-d749-416f-89b9-f892c7400181",
               "name": "linkedin_url",
               "type": "string",
               "value": "={{ String($json.body.linkedin_url ?? '').trim() }}"
             },
             {
-              "id": "9e5f74b4-7938-4aae-a762-12475fc9d46f",
+              "id": "5f77543a-1050-4f10-a1f7-cc3b184f1334",
               "name": "fit_score",
               "type": "string",
               "value": "={{ String($json.body.fit_score ?? '').trim() }}"
@@ -69,7 +70,7 @@
         "includeOtherFields": false,
         "options": {}
       },
-      "id": "2d84e7be-773f-4549-907a-45423c4190f7",
+      "id": "778ea3af-0631-49bb-afc4-a5e85a48ac82",
       "name": "Keep Clay fields",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
@@ -89,7 +90,7 @@
           },
           "conditions": [
             {
-              "id": "ff3fdafb-2196-4952-9fee-0e634da39339",
+              "id": "8c88c2cd-e21d-47c8-bfa9-45de8af7b940",
               "leftValue": "={{ $json.fit_score }}",
               "operator": {
                 "type": "string",
@@ -99,7 +100,7 @@
               "rightValue": ""
             },
             {
-              "id": "9b57fc74-cf1f-4b23-9429-b24efbb1621b",
+              "id": "487c0300-765a-4021-92ba-bc4aaba325d8",
               "leftValue": "={{ $json.email }}",
               "operator": {
                 "type": "string",
@@ -109,7 +110,7 @@
               "rightValue": ""
             },
             {
-              "id": "af9db632-ccdb-455c-bee9-03ebb0ddb108",
+              "id": "33737a60-6d7d-4941-a2ee-0ccd2c25715f",
               "leftValue": "={{ $json.company }}",
               "operator": {
                 "type": "string",
@@ -119,7 +120,7 @@
               "rightValue": ""
             },
             {
-              "id": "e4366c11-a5f4-4fcf-8df9-d8fb694e181b",
+              "id": "f03b9176-d6b0-47c6-8ce5-43b13080db3e",
               "leftValue": "={{ $json.fit_score !== '' && isNaN(Number($json.fit_score)) }}",
               "operator": {
                 "type": "boolean",
@@ -133,7 +134,7 @@
         },
         "options": {}
       },
-      "id": "cadb899d-8254-4b8b-8741-3b0ad1e15707",
+      "id": "31666f20-f135-4bd8-b85b-c2a34f27cb94",
       "name": "Missing data?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
@@ -147,13 +148,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "0bce6366-181c-4890-9113-ce2880d6aff0",
+              "id": "61edffe6-9ba7-4f29-8bc4-c5e39048cda2",
               "name": "route",
               "type": "string",
               "value": "review"
             },
             {
-              "id": "d85c55d3-7ffe-4741-9d5e-e9412e476ac1",
+              "id": "f85c5f67-f8e4-4e86-a968-d957a6c783a8",
               "name": "reasons",
               "type": "string",
               "value": "={{ 'Missing or invalid: ' + [ $json.fit_score === '' ? 'fit_score' : (isNaN(Number($json.fit_score)) ? 'fit_score not a number' : ''), $json.email === '' ? 'email' : '', $json.company === '' ? 'company' : '' ].filter(x => x).join(', ') }}"
@@ -163,7 +164,7 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "87bb2aeb-f49d-4c2d-916c-7ce19360a293",
+      "id": "cf661464-7d4e-48a1-b924-680f705769b9",
       "name": "Route: review",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
@@ -183,7 +184,7 @@
           },
           "conditions": [
             {
-              "id": "464a268e-0d5e-4782-bd8d-17fbc57cdb15",
+              "id": "b4ceba77-c00e-4395-aa60-c7bbd3accb58",
               "leftValue": "={{ Number($json.fit_score) }}",
               "operator": {
                 "type": "number",
@@ -196,7 +197,7 @@
         },
         "options": {}
       },
-      "id": "95f45c45-88f8-445f-9ec5-7696c5b296d6",
+      "id": "9a50a99e-547b-45db-94dd-8fc4676d018c",
       "name": "Score 70 or higher?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
@@ -210,13 +211,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "044de50b-27bd-4c0a-a8b0-feef434fa335",
+              "id": "d0bb9d6c-d3a5-4e2a-99a5-844222bcad26",
               "name": "route",
               "type": "string",
               "value": "hot"
             },
             {
-              "id": "159f0e97-1463-4385-8b54-62cebdec980f",
+              "id": "5b467977-020a-4023-a386-113e06b6463e",
               "name": "reasons",
               "type": "string",
               "value": "=fit_score {{ $json.fit_score }} is 70 or higher"
@@ -226,7 +227,7 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "f378656c-c141-4469-88be-e38adf5b98db",
+      "id": "042ed9a7-9312-4cc4-a39b-4f1faf9b0d03",
       "name": "Route: hot",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
@@ -240,13 +241,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "808de9e8-236d-45f9-818a-b5307c7647f3",
+              "id": "da6c8df4-ff93-4ced-a97f-dae77c839d7a",
               "name": "route",
               "type": "string",
               "value": "other"
             },
             {
-              "id": "223e794d-88c4-4798-9fce-9047c867bff5",
+              "id": "90edac22-22cf-499c-a2b4-4834bbfd2600",
               "name": "reasons",
               "type": "string",
               "value": "=fit_score {{ $json.fit_score }} is below 70"
@@ -256,7 +257,7 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "d21a4038-33ed-47a2-aca9-fb2f855a980d",
+      "id": "0a8e7e26-8935-40bb-9e26-4b8968f8a280",
       "name": "Route: other",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
@@ -371,7 +372,7 @@
         },
         "options": {}
       },
-      "id": "cbbad907-e784-4638-8414-bd71a5a56468",
+      "id": "11987f5f-efd8-4ab0-8054-d7ee7315af9e",
       "name": "Leads sheet: review",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -486,7 +487,7 @@
         },
         "options": {}
       },
-      "id": "8b674fc8-a4b7-4a9e-a2d6-12fccb1014ad",
+      "id": "fb9a112b-f5d3-45a5-9ee0-b11515604233",
       "name": "Leads sheet: hot",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -601,7 +602,7 @@
         },
         "options": {}
       },
-      "id": "d7d050c7-f99f-43a6-a9ec-4ccffce89ede",
+      "id": "1461adab-0b8f-4f6a-99e6-66ea5a14846b",
       "name": "Leads sheet: other",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,

@@ -6,6 +6,8 @@ File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (a
 
 Webhook, POST, path `clay-leads`. Clay sends one row per request with exactly these fields: `first_name`, `last_name`, `job_title`, `company`, `email`, `linkedin_url`, `fit_score`.
 
+Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the value is a random 64-character secret kept in n8n's credential store and in Clay's HTTP API column, never in this repo. A local copy was generated at `~/.n8n-clay-webhook-secret.txt` (owner-only); move it to a password manager. Calls without the header get 403.
+
 ## Steps
 
 1. **Keep Clay fields:** keeps only the 7 fields, trimmed text, from the request body.
