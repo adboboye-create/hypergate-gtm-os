@@ -56,6 +56,7 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
   - `tools/sequencer-comparison.md`: EmailBison vs Instantly vs PlusVibe, with recommendation.
   - `tools/rex/`, `tools/crawl4ai/`, `tools/agent-browser/`: see Tools below.
   - `tools/hubspot/README.md`: HubSpot MCP setup (official `hubspot` server, OAuth) and rules for writes.
+  - `tools/n8n/`: n8n workflows built by Claude. `README.md` (setup, `.env` keys, rules), `workflows/` (one JSON plus one note per workflow). Instance not connected yet.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md) with the week's goals. Read at the start of every session.
   - `2026-W46.md`.
 - `work-log/`: one file per ISO week, matching the priorities file, with timestamped entries. Write to it after every change.
@@ -64,10 +65,11 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
 ## Rules
 
 1. Cite a source (URL or file path) for every company fact.
-2. Never invent numbers. If a figure is unknown, write "unknown" and flag it.
+2. Never invent numbers. If a figure is unknown, write "unknown" and flag it. Assumed figures only when the user asks for them: label each one "illustrative" with its formula wherever it appears, and never put one in a field that reports add up (such as a HubSpot deal amount) without the user's approval.
 3. No em dashes in any copy.
-4. Ask before sending or publishing anything.
-5. Log every change in this week's work log (`work-log/YYYY-Www.md`).
+4. Ask before sending or publishing anything. That means anything that leaves this machine: git push, writes to Notion, HubSpot or Clay, switching a workflow on, emails, messages and Artifacts. A yes covers only the action it names. If two user decisions conflict, ask; don't pick one.
+5. Log every change in this week's work log (`work-log/YYYY-Www.md`), including changes made in HubSpot, Clay or Notion.
+6. Prospect data stays in Clay and HubSpot. The GitHub repo is public: in the repo, the Notion mirror and the work log, refer to people by HubSpot or Clay record ID and give counts, never names, emails or LinkedIn URLs.
 
 ## Skills
 
@@ -83,5 +85,6 @@ From `bolaji-ships/gtm-starter-kit`. Method docs they read live in `knowledge-ba
 - GTM stack: to confirm with the team.
 - Notion: read-only mirror of `context/` and `output/` (research excluded) at "[Hypergate] GTM OS": https://app.notion.com/p/4171b751cd34815fbd5fdc942beddaf4 (private page, mirrored 2026-11-13). GitHub stays the source of truth; re-sync after changes. Connected through the project `notion` MCP in `.mcp.json`.
 - HubSpot: official `hubspot` MCP server (https://mcp.hubspot.com, OAuth), in this project's local Claude Code config (`~/.claude.json`, not in Git). EU1 data hosting. See `tools/hubspot/README.md`.
+- n8n: workflow automation, built as JSON in `tools/n8n/workflows/`. Instance URL and API key not set yet (see `tools/n8n/README.md`).
 - `tools/rex/`: unofficial Python SDK for working inside Clay with your own browser session. Start with `GETTING_STARTED.md`.
 - `tools/crawl4ai/`, `tools/agent-browser/`: install guides; both are installed separately.
