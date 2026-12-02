@@ -1,5 +1,7 @@
 # Hypergate GTM Context OS
 
+**Demo project:** built for a project, not affiliated with, endorsed by or speaking for Hypergate or Papers AG. Hypergate is the example company; nothing here is approved by them.
+
 ## Company
 
 Hypergate (https://hypergate.com) sells Kerberos single sign-on and on-prem file access for managed Android and iOS devices: "a fast, secure and accessible Kerberos Single Sign-On (SSO) solution for Android and iOS" (source: https://hypergate.com/, checked 2026-11-13).
