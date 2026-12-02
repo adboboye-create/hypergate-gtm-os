@@ -9,6 +9,7 @@ This folder holds the n8n workflows for the GTM system. Live workflow: **Clay to
 - `fit_score` 70 or more: `hot`. Anything lower: `other`.
 - Append every row to the `Leads` tab with `route` and `reasons`. Each route ends in its own sheet node.
 - Log every run in the `Runs` tab (written or failed). A failed Leads write also emails a fixed address, never a lead.
+- Post each hot row that was written to Slack through an Incoming Webhook. The URL lives in n8n only; the JSON keeps a placeholder.
 
 ## Hard rules
 
@@ -27,3 +28,5 @@ This folder holds the n8n workflows for the GTM system. Live workflow: **Clay to
 7. **Never name an output field `error` on a node with retry on.** n8n reads it as a failed step and retries, so the Runs line was written 3 times. Use `error_message`.
 8. **The error output carries only the error.** Read the lead's fields from earlier nodes (`$('Keep Clay fields').item.json...`), or the failed line and the alert come out empty.
 9. **Test the alert path without touching the sheet.** Send a fake row with a field over 50,000 characters; Google rejects it. Renaming the tab does not work, because nodes picked "From list" keep the tab by ID.
+10. **Side branches go beside, not in line.** Adding a node with the **+** on an output that already has a link inserts it in the middle of the chain. Slack ended up between Leads sheet: hot and Run: written, and the Runs line lost its route. Drag a second link from the same output instead, and check the Runs line after the test.
+11. **Paste the node, not the URL, on the canvas.** Pasting a URL onto the n8n canvas tries to import a workflow from it ("The URL does not point to valid JSON file"). Paste node JSON on the canvas, URLs only inside a node's field. JSON that went through Notes or chat gets curly quotes and won't paste.

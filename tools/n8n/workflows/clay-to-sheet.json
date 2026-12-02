@@ -842,6 +842,26 @@
         620
       ],
       "webhookId": "32b8b110-59cb-4780-a8b2-a430fb32f460"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/YOUR-WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: ':fire: Hot lead: *' + $('Route: hot').item.json.first_name + ' ' + $('Route: hot').item.json.last_name + '*, ' + $('Route: hot').item.json.job_title + ' at ' + $('Route: hot').item.json.company + ' (fit_score ' + $('Route: hot').item.json.fit_score + ')' + ($('Route: hot').item.json.linkedin_url ? '\\n<' + $('Route: hot').item.json.linkedin_url + '|LinkedIn profile>' : '') }) }}",
+        "options": {}
+      },
+      "id": "3017db29-acea-40a7-bb20-c49a5706eaf9",
+      "name": "Slack: hot lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        380
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Posts each hot lead to Slack after it is written to Leads. Paste your Slack Incoming Webhook URL in n8n; never commit it."
     }
   ],
   "connections": {
@@ -959,6 +979,11 @@
         [
           {
             "node": "Run: written",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack: hot lead",
             "type": "main",
             "index": 0
           }

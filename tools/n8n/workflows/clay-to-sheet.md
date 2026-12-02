@@ -1,6 +1,6 @@
 # Clay to Sheet: lead routing
 
-File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01; published 2026-12-02 (live); re-imported with the Runs log and alert (14 nodes) and published 2026-12-02. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 10 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
+File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01; published 2026-12-02 (live); re-imported with the Runs log and alert (14 nodes) and published 2026-12-02; Slack hot-lead alert added by hand in n8n the same day (15 nodes). Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 10 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
 
 ## Trigger
 
@@ -17,6 +17,7 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 5. **Leads sheet: review / hot / other:** each route appends its row to the `Leads` tab (columns: the 7 fields, `route`, `reasons`). Retry on fail (3 tries, 5 s); on error, the row goes to the error output instead of stopping.
 6. **Run: written / Run: write failed:** builds one audit line: `run_at`, `execution_id`, `route`, `fit_score`, `status` (written or failed), `error_message`. On a failed write, `route` comes from which Route node ran and `fit_score` from Keep Clay fields (n8n's error output carries only the error).
 7. **Runs sheet:** appends the audit line to the `Runs` tab (same 6 headers).
+9. **Slack: hot lead** (HTTP Request, hot rows that were written): POSTs `{"text": ...}` to a Slack Incoming Webhook (channel #n8n-hot-leads) with name, title, company, fit_score and a LinkedIn link. On error: continue. No bot token or scopes; the webhook URL is pasted in n8n only (in this file it is a placeholder).
 8. **Alert: email me** (failed writes only): Gmail sends one email to a fixed address set in n8n (not stored here), with route, fit_score, error, execution id and time. It never emails a lead: the recipient is fixed, not read from the row.
 
 ## Before import
@@ -74,6 +75,15 @@ Bugs found and fixed:
 - **"Error: Error:" in the email.** The word was typed twice in the n8n message box; fixed in n8n.
 
 All test rows were deleted afterwards: Leads holds the 126 Clay rows, Runs holds the header only. Alert test method: a 50,001-character field fails the write without touching the sheet (renaming the tab does not work: nodes picked "From list" keep the tab by ID).
+
+## Slack test (2026-12-02, production URL, fake rows)
+
+| Sent | Expected | Result |
+|---|---|---|
+| fit_score 85, all fields | Leads hot, Runs "written" with hot and 85, Slack message | Slack message arrived; Runs line had empty route and fit_score |
+| same, after rewiring | as above | as expected (execution 279) |
+
+Cause: adding the node with the **+** on the Success output of Leads sheet: hot put it *between* that node and Run: written, so Run: written got Slack's reply ("ok") instead of the lead. Fix: Slack hangs off the Success output beside Run: written, with nothing after it. Test rows deleted afterwards.
 
 ## n8n workflow ID
 

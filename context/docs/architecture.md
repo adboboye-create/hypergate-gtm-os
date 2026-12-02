@@ -17,6 +17,7 @@ Clay People table (t_0torupffE645kbSrVwk)
  |   Google Sheet "Hypergate.Clay leads", tab Leads  (append: 7 fields + route + reasons)
  |     -> tab Runs  (one audit line per run: written or failed)
  |     -> failed write: Gmail alert to me (fixed address, never a lead)
+ |     -> hot row written: Slack message (Incoming Webhook, #n8n-hot-leads)
  |
  |-- HubSpot import (contacts with raw qualification fields)
        v
@@ -31,6 +32,7 @@ Clay People table (t_0torupffE645kbSrVwk)
 | Clay | n8n | HTTP API column, POST JSON | Header `X-Clay-Secret` | n8n credential store; Clay column header; local file outside the repo |
 | n8n | Google Sheets | Google Sheets node, append, map automatically (tabs Leads and Runs) | Google OAuth credential in n8n | n8n credential store |
 | n8n | Gmail | Gmail node, send (failed writes only), fixed recipient | Google OAuth credential in n8n | n8n credential store |
+| n8n | Slack | HTTP Request, POST to an Incoming Webhook (hot rows only); Slack app "n8n hot leads", no bot token or scopes | The webhook URL itself | URL field of the n8n node only; never in Git |
 | Clay | HubSpot | Contact import with Clay fields as properties | HubSpot account | HubSpot |
 | Claude Code | Clay | rex SDK (browser session) | Session cookie | `tools/rex/clay-session.json` (Git-ignored) |
 | Claude Code | n8n | None (no API on this plan). JSON built here, imported by hand | n/a | n/a |

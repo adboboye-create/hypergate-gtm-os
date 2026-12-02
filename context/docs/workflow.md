@@ -27,7 +27,7 @@ Rows with missing data are never scored: the review check runs first, and n8n do
 
 ## Audit and alerts
 
-Every run adds one line to the `Runs` tab: time, n8n execution id, route, fit_score, and status `written` or `failed` with the error. If a lead can't be written to `Leads` after 3 tries, n8n also emails me. Tested 2026-12-02 on the production URL with fake rows ([clay-to-sheet.md](../../tools/n8n/workflows/clay-to-sheet.md)).
+Every run adds one line to the `Runs` tab: time, n8n execution id, route, fit_score, and status `written` or `failed` with the error. If a lead can't be written to `Leads` after 3 tries, n8n also emails me. Each hot lead that is written is also posted to Slack (#n8n-hot-leads). Tested 2026-12-02 on the production URL with fake rows ([clay-to-sheet.md](../../tools/n8n/workflows/clay-to-sheet.md)).
 
 ## How it matches the Context OS
 

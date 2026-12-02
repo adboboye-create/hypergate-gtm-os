@@ -57,3 +57,7 @@ Bulk send: 125 rows in seconds lost 79 to Google's write quota while Clay saw 20
 | Each Runs line written 3 times | A field named `error` plus Retry On Fail: n8n reads it as a failed step and retries | Never name an output field `error`; use `error_message` |
 | Failed line and email had no route or fit_score | The error output carries only the error | Read lead fields from earlier nodes |
 | Renaming the tab didn't make the write fail | Nodes picked "From list" keep the tab by ID | Test failures with a cell over 50,000 characters |
+
+## Extra: Slack alert for hot rows (2026-12-02)
+
+An HTTP Request node posts each hot lead that was written to `#n8n-hot-leads` through a Slack Incoming Webhook (app "n8n hot leads", no bot token or scopes). The webhook URL is only in n8n; the JSON keeps a placeholder. Tested with a fake hot row: the Slack message arrived and Runs logged hot and 85. First try put Slack in line before Run: written, which emptied the Runs line; rewired so Slack sits beside it (rule 10 in the n8n CLAUDE.md).
