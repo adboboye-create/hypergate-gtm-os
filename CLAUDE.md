@@ -34,6 +34,8 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
 - `context/docs/`: GTM system design, decision memos and customer stories.
   - `context/docs/case-studies.md`: every customer story found (3 published, 6 logo only, 3 unverified).
   - `context/docs/gtm-system.md`: end-to-end outbound GTM system (12 steps, tools, open decisions, build order).
+  - `context/docs/workflow.md`: n8n lead routing logic (fit_score from Clay, 70+ hot, missing data to review) and how it matches the pipeline rule.
+  - `context/docs/architecture.md`: how Clay, n8n, Google Sheets and HubSpot connect, data contract, where secrets live.
   - `context/docs/pipeline.md`: buyer-led HubSpot pipeline: lifecycle stages, the Lead to MQL rule and workflow, the SQL to deal workflow with illustrative deal amounts, test records.
   - `context/docs/partner-region-policy.md`: decision memo for Hypergate sales on outbound in partner regions.
   - `context/docs/compliance-cold-outreach.md`: research brief for legal on cold email and LinkedIn rules by country (not legal advice).
@@ -58,7 +60,8 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
   - `tools/sequencer-comparison.md`: EmailBison vs Instantly vs PlusVibe, with recommendation.
   - `tools/rex/`, `tools/crawl4ai/`, `tools/agent-browser/`: see Tools below.
   - `tools/hubspot/README.md`: HubSpot MCP setup (official `hubspot` server, OAuth) and rules for writes.
-  - `tools/n8n/`: n8n workflows built by Claude. `README.md` (setup, `.env` keys, rules), `workflows/` (one JSON plus one note per workflow). Instance not connected yet.
+  - `tools/n8n/`: n8n workflows built by Claude. `CLAUDE.md` (rules, incl. lessons learned), `wireframe.md` (card for Clay to Sheet), `README.md` (setup, rules), `workflows/` (one JSON plus one note per workflow). Clay to Sheet is live on n8n Cloud.
+- `build-log/`: Build Log entries for each weekly build, one file per build, named YYYY-MM-DD-topic.md.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md) with the week's goals. Read at the start of every session.
   - `2026-W46.md`.
 - `work-log/`: one file per ISO week, matching the priorities file, with timestamped entries. Write to it after every change.
