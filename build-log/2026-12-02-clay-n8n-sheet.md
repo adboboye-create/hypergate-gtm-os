@@ -50,6 +50,7 @@ Bulk send: 125 rows in seconds lost 79 to Google's write quota while Clay saw 20
 - **Runs tab:** one line per run with time, execution id, route, fit_score, status (`written` or `failed`) and error_message.
 - **Error path:** each Leads sheet node retries 3 times, then sends the row to its error output: a `failed` line in Runs plus a Gmail alert to a fixed address (never a lead).
 - **Tested on production with fake rows:** a normal row gave 1 Leads row and 1 `written` line. A row with a 50,001-character job title (Google's cell limit is 50,000) gave no Leads row, a `failed` line with route hot and fit_score 80, and the alert email. All test rows deleted afterwards.
+- **Real Clay rows in Runs:** 5 Clay rows re-sent from the Clay column (2 hot, 2 other, 1 review), 10 s apart. Runs shows 5 `written` lines (executions 273 to 277), one per run, each on the same route as the first send. The 5 duplicate Leads rows were deleted, so Leads still holds 126 rows.
 
 | Test problem | Cause | Rule now ([n8n CLAUDE.md](https://github.com/adboboye-create/hypergate-gtm-os/blob/main/tools/n8n/CLAUDE.md)) |
 |---|---|---|
