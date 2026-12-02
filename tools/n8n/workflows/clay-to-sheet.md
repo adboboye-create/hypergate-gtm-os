@@ -17,8 +17,8 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 5. **Leads sheet: review / hot / other:** each route appends its row to the `Leads` tab (columns: the 7 fields, `route`, `reasons`). Retry on fail (3 tries, 5 s); on error, the row goes to the error output instead of stopping.
 6. **Run: written / Run: write failed:** builds one audit line: `run_at`, `execution_id`, `route`, `fit_score`, `status` (written or failed), `error_message`. On a failed write, `route` comes from which Route node ran and `fit_score` from Keep Clay fields (n8n's error output carries only the error).
 7. **Runs sheet:** appends the audit line to the `Runs` tab (same 6 headers).
-9. **Slack: hot lead** (HTTP Request, hot rows that were written): POSTs `{"text": ...}` to a Slack Incoming Webhook (channel #n8n-hot-leads) with name, title, company, fit_score and a LinkedIn link. On error: continue. No bot token or scopes; the webhook URL is pasted in n8n only (in this file it is a placeholder).
 8. **Alert: email me** (failed writes only): Gmail sends one email to a fixed address set in n8n (not stored here), with route, fit_score, error, execution id and time. It never emails a lead: the recipient is fixed, not read from the row.
+9. **Slack: hot lead** (HTTP Request, hot rows that were written): POSTs `{"text": ...}` to a Slack Incoming Webhook (channel #n8n-hot-leads) with name, title, company, fit_score and a LinkedIn link. On error: continue. No bot token or scopes; the webhook URL is pasted in n8n only (in this file it is a placeholder).
 
 ## Before import
 
