@@ -79,24 +79,24 @@ The workflow writes the result to `ICP Fit Updated`:
 
 **These amounts are illustrative, not Hypergate prices** (pricing and pricing unit unknown, icp.md open question 1). Formula: typical headcount (350 / 750 / 3,000) × 30% of staff on managed mobile devices × USD 5 per user per month × 12. Both the 30% and the USD 5 are assumptions. Replace with real figures when Hypergate provides them.
 
-Tested 2026-11-30 on contact 938553856241 (501-1,000): one deal, Discovery Held, linked to contact and company, contact moved to Opportunity. No reply was logged first, so this is a stage test, not a real SQL.
+Tested 2026-11-30 on Charlie Kay (501-1,000): one deal, Discovery Held, linked to contact and company, contact moved to Opportunity. No reply was logged first, so this is a stage test, not a real SQL.
 
-**Known gap (2026-11-30):** the trigger does not check fit. contact 940620486883 (Germany, Doesn't meet criteria) was set to SQL by hand and the workflow made him an Opportunity with deal "Solaris SE" (ID 549766086882, USD 6,300). The user first chose to keep this as is; later the same day, on "fix it yourself", contact 940620486883's lifecycle was set back to Lead through the MCP. The Solaris SE deal still exists and the trigger is unchanged. Recommended fix in the HubSpot UI: add `ICP Fit Updated` is Meets Criteria to the trigger, and delete the Solaris SE deal (the HubSpot MCP cannot delete).
+**Known gap (2026-11-30):** the trigger does not check fit. Konrad Hosemann (Germany, Doesn't meet criteria) was set to SQL by hand and the workflow made him an Opportunity with deal "Solaris SE" (ID 549766086882, USD 6,300). The user first chose to keep this as is; later the same day, on "fix it yourself", Konrad Hosemann's lifecycle was set back to Lead through the MCP. The Solaris SE deal still exists and the trigger is unchanged. Recommended fix in the HubSpot UI: add `ICP Fit Updated` is Meets Criteria to the trigger, and delete the Solaris SE deal (the HubSpot MCP cannot delete).
 
 ## Test records (in HubSpot since 2026-11-29)
 
-- **Should qualify:** the 40 Clay-imported contacts, plus contact 938557335762 (LinkedIn only, no email). Expected: MQL, owner, task with a due date.
+- **Should qualify:** the 40 Clay-imported contacts, plus Zaheer Ahmed (LinkedIn only, no email). Expected: MQL, owner, task with a due date.
 - **Should not qualify** (real Clay rows, one per failure reason, created with no owner):
 
 | Contact | Fails on | Expected |
 |---|---|---|
-| contact 940619693305 | Role group = dpo | Doesn't meet criteria |
-| contact 940620486883 | Country = Germany | Doesn't meet criteria |
-| contact 940954551488 | Role focus = not_relevant | Doesn't meet criteria |
-| contact 940621232340 | Company size 10,001+ | Doesn't meet criteria |
-| contact 940621230267 | Industry = Mining (and size) | Doesn't meet criteria |
-| contact 938557335761 | Clay list checks = False (3rd person at the company) | Doesn't meet criteria |
-| contact 940917071072 | Role focus = unclear | Needs review |
+| Matt Towey | Role group = dpo | Doesn't meet criteria |
+| Konrad Hosemann | Country = Germany | Doesn't meet criteria |
+| James Richards | Role focus = not_relevant | Doesn't meet criteria |
+| Jitendra Sindhi | Company size 10,001+ | Doesn't meet criteria |
+| Jason Amankwa | Industry = Mining (and size) | Doesn't meet criteria |
+| Harry B. | Clay list checks = False (3rd person at the company) | Doesn't meet criteria |
+| Rajan Grewal | Role focus = unclear | Needs review |
 
 Known gap: no owner was set by the workflow. The 40 Clay-imported contacts got Adeyemi Boboye as owner at import (HubSpot's default), and the 8 samples were given the same owner by hand in the CRM on 2026-11-28. The workflow's owner step re-set the same value.
 
@@ -104,12 +104,12 @@ Known gap: no owner was set by the workflow. The 40 Clay-imported contacts got A
 
 | Expected | Actual |
 |---|---|
-| 41 qualify | 41 at MQL with `ICP Fit Updated` = Meets Criteria; lifecycle history source: Workflow `Hypergate ·Clay Lead Qualification → MQL` (e.g. contact 938557335762, contact 938553856241) |
-| 6 fail | contact 940619693305, contact 940954551488, contact 940621232340, contact 940621230267, contact 938557335761 at Lead, Doesn't meet criteria. contact 940620486883: same, but see the Workflow 2 known gap above |
-| 1 needs review | contact 940917071072 at Lead, Needs review |
+| 41 qualify | 41 at MQL with `ICP Fit Updated` = Meets Criteria; lifecycle history source: Workflow `Hypergate ·Clay Lead Qualification → MQL` (e.g. Zaheer Ahmed, Charlie Kay) |
+| 6 fail | Matt Towey, James Richards, Jitendra Sindhi, Jason Amankwa, Harry B. at Lead, Doesn't meet criteria. Konrad Hosemann: same, but see the Workflow 2 known gap above |
+| 1 needs review | Rajan Grewal at Lead, Needs review |
 | Owner, task, due date | 41 tasks "Send Email 1 or LinkedIn Connect (new-joiner)", owner Adeyemi Boboye, due 2026-12-02, not started |
 
-Side effect of the earlier copy `Hypergate ·Clay Lead → MQL`: it ran first and set qualifying contacts (e.g. contact 938557335762, contact 938553856241) to Needs review; the live workflow then corrected them. Switch the earlier copy off.
+Side effect of the earlier copy `Hypergate ·Clay Lead → MQL`: it ran first and set qualifying contacts (e.g. Zaheer Ahmed, Charlie Kay) to Needs review; the live workflow then corrected them. Switch the earlier copy off.
 
 ## Next action
 

@@ -47,7 +47,7 @@ Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n,
 - `fit_score` (formula, free, `f_0tpeolaAaztwsfAR7of`): 100 when `Ready to Contact` is true; otherwise the share of 8 checks passed (T1, Company Gates Pass, G3 market not held, G4, G5, R1 role group, Role Focus relevant, G8 picked) times 100, capped at 69. So hot equals Ready to Contact, and other is ranked by how close a row came. A rule, not a measured figure; change the formula if Hypergate wants weights.
 - First read (126 rows): 53 at 100, 20 at 69, 43 at 63, 7 at 50, 3 at 38. All 53 at 100 are Ready to Contact; no other row is.
 - `Send to n8n (Leads sheet)` (HTTP API, `f_0tpeolbzSVfjyZqyMtf`): POST to the production URL, headers `Content-Type` and `X-Clay-Secret` (the secret is typed into the column's header, so anyone with access to the Clay workbook can see it), body = the 7 fields (Work Email as `email`, LinkedIn Profile as `linkedin_url`, fit_score as text). Run condition: Full Name present. Retry off. Created, not run: 0 of 126 cells. Table auto-run stays off.
-- To send: publish the workflow in n8n first (the production URL answers 404 until then), run the column on 1 row, check the sheet, then the rest. Needs the user's "go" (CLAUDE.md rule 4). The Leads sheet will then hold prospect names and emails outside Clay and HubSpot (rule 6 covers the repo and Notion; the private sheet is the user's call).
+- To send: publish the workflow in n8n first (the production URL answers 404 until then), run the column on 1 row, check the sheet, then the rest. Needs the user's "go" (CLAUDE.md rule 4). The Leads sheet holds prospect names and emails (private Google sheet).
 
 ## First live send (2026-12-02)
 

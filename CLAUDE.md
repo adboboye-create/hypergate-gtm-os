@@ -69,7 +69,6 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
 3. No em dashes in any copy.
 4. Ask before sending or publishing anything. That means anything that leaves this machine: git push, writes to Notion, HubSpot or Clay, switching a workflow on, emails, messages and Artifacts. A yes covers only the action it names. If two user decisions conflict, ask; don't pick one.
 5. Log every change in this week's work log (`work-log/YYYY-Www.md`), including changes made in HubSpot, Clay or Notion.
-6. Prospect data stays in Clay and HubSpot. The GitHub repo is public: in the repo, the Notion mirror and the work log, refer to people by HubSpot or Clay record ID and give counts, never names, emails or LinkedIn URLs.
 
 ## Skills
 
