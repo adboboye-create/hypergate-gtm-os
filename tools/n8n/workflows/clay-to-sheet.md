@@ -1,6 +1,6 @@
 # Clay to Sheet: lead routing
 
-File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01, saved, not published. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
+File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01; published 2026-12-02 (live). Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
 
 ## Trigger
 
@@ -48,6 +48,13 @@ Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n,
 - First read (126 rows): 53 at 100, 20 at 69, 43 at 63, 7 at 50, 3 at 38. All 53 at 100 are Ready to Contact; no other row is.
 - `Send to n8n (Leads sheet)` (HTTP API, `f_0tpeolbzSVfjyZqyMtf`): POST to the production URL, headers `Content-Type` and `X-Clay-Secret` (the secret is typed into the column's header, so anyone with access to the Clay workbook can see it), body = the 7 fields (Work Email as `email`, LinkedIn Profile as `linkedin_url`, fit_score as text). Run condition: Full Name present. Retry off. Created, not run: 0 of 126 cells. Table auto-run stays off.
 - To send: publish the workflow in n8n first (the production URL answers 404 until then), run the column on 1 row, check the sheet, then the rest. Needs the user's "go" (CLAUDE.md rule 4). The Leads sheet will then hold prospect names and emails outside Clay and HubSpot (rule 6 covers the repo and Notion; the private sheet is the user's call).
+
+## First live send (2026-12-02)
+
+- Production auth checked first: the first publish did not enforce Header Auth (no secret got 200); after the user saved and published again, no secret got 403 and the secret got 200.
+- 1 row, then the other 125. Clay showed 200 for all 126, but only 47 reached the sheet: n8n answers 200 on receipt, and the Google Sheets appends then failed, most likely on Google's write-per-minute quota (each append reads the header and writes). The missing rows were matched by LinkedIn URL and re-sent only those (10 per 20 s, then 1 per 5 s). Result: 126 rows, no duplicates: 39 hot, 30 other, 57 review.
+- Hot is 39, not 53: the 14 ready-to-contact rows without an email (LinkedIn only) go to review by design.
+- Fix before the next bulk send: turn on Retry On Fail (with a wait) on the 3 sheet nodes, or batch rows, and send from Clay at about 10 rows a minute. A 200 from the webhook does not mean the row was written.
 
 ## n8n workflow ID
 
