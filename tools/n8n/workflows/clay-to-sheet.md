@@ -26,7 +26,7 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 ## Validation warnings left open
 
 - Spreadsheet has no display name (set when you pick it in n8n).
-- No error handling (`onError`) on the webhook and sheet nodes, and no custom webhook response (it answers 200 on receipt).
+- Sheet nodes retry on fail (3 tries, 5 s apart; set in n8n 2026-12-02 and copied here, revalidated: valid, 0 errors, 8 warnings). Still no custom webhook response: it answers 200 on receipt, before the sheet write.
 - Sheet nodes: consider setting the value input mode.
 
 ## Test (2026-12-01, n8n test URL, fake data)
@@ -54,7 +54,7 @@ Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n,
 - Production auth checked first: the first publish did not enforce Header Auth (no secret got 200); after the user saved and published again, no secret got 403 and the secret got 200.
 - 1 row, then the other 125. Clay showed 200 for all 126, but only 47 reached the sheet: n8n answers 200 on receipt, and the Google Sheets appends then failed, most likely on Google's write-per-minute quota (each append reads the header and writes). The missing rows were matched by LinkedIn URL and re-sent only those (10 per 20 s, then 1 per 5 s). Result: 126 rows, no duplicates: 39 hot, 30 other, 57 review.
 - Hot is 39, not 53: the 14 ready-to-contact rows without an email (LinkedIn only) go to review by design.
-- Fix before the next bulk send: turn on Retry On Fail (with a wait) on the 3 sheet nodes, or batch rows, and send from Clay at about 10 rows a minute. A 200 from the webhook does not mean the row was written.
+- Fixed: Retry On Fail turned on for the 3 sheet nodes (user, in n8n). Still send from Clay in small batches (about 10 rows a minute) and check the row count after. A 200 from the webhook does not mean the row was written.
 
 ## n8n workflow ID
 
