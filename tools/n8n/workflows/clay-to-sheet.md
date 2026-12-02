@@ -20,7 +20,7 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 
 - Credentials: a Google Sheets credential in n8n, chosen on the 3 sheet nodes. None is stored in the file.
 - Sheet: pick the spreadsheet on the 3 sheet nodes (left empty on purpose). The `Leads` tab needs a header row: first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons.
-- `fit_score` is not defined yet: Clay has yes/no gates, not a 0 to 100 score. Until Clay sends one, rows without it go to review.
+- `fit_score` is defined in Clay (see "Clay side" below). Rows without an email (LinkedIn-only) go to review by design.
 - Import inactive. Ask before activating or test-sending real Clay rows (CLAUDE.md rule 4).
 
 ## Validation warnings left open
@@ -41,6 +41,13 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 All 4 passed. Found: a header typed `linkedIn_url` did not match, so n8n added a new `linkedin_url` column (auto-map inserts unmatched fields as new columns). Headers must match the field names exactly.
 
 Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n, not stored in this file).
+
+## Clay side (added 2026-12-02, People table `t_0torupffE645kbSrVwk`)
+
+- `fit_score` (formula, free, `f_0tpeolaAaztwsfAR7of`): 100 when `Ready to Contact` is true; otherwise the share of 8 checks passed (T1, Company Gates Pass, G3 market not held, G4, G5, R1 role group, Role Focus relevant, G8 picked) times 100, capped at 69. So hot equals Ready to Contact, and other is ranked by how close a row came. A rule, not a measured figure; change the formula if Hypergate wants weights.
+- First read (126 rows): 53 at 100, 20 at 69, 43 at 63, 7 at 50, 3 at 38. All 53 at 100 are Ready to Contact; no other row is.
+- `Send to n8n (Leads sheet)` (HTTP API, `f_0tpeolbzSVfjyZqyMtf`): POST to the production URL, headers `Content-Type` and `X-Clay-Secret` (the secret is typed into the column's header, so anyone with access to the Clay workbook can see it), body = the 7 fields (Work Email as `email`, LinkedIn Profile as `linkedin_url`, fit_score as text). Run condition: Full Name present. Retry off. Created, not run: 0 of 126 cells. Table auto-run stays off.
+- To send: publish the workflow in n8n first (the production URL answers 404 until then), run the column on 1 row, check the sheet, then the rest. Needs the user's "go" (CLAUDE.md rule 4). The Leads sheet will then hold prospect names and emails outside Clay and HubSpot (rule 6 covers the repo and Notion; the private sheet is the user's call).
 
 ## n8n workflow ID
 
