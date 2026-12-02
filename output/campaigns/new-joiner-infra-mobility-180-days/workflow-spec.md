@@ -1,12 +1,12 @@
 # Workflow spec: New in role, infrastructure and mobility, regulated organisations (180 days)
 
-**Status:** STRUCTURE-APPROVED 2026-11-20 · COPY-APPROVED 2026-11-28 · facts pending Hypergate approval · no sends until legal, partner-region and facts.md sign-off and the 9 customer domains are filled
+**Status:** STRUCTURE-APPROVED 2026-11-20 · COPY-APPROVED 2026-11-28 · facts not approved by Hypergate (demo project) · in a real rollout, no sends until legal, partner-region and facts.md sign-off and the 9 customer domains are filled
 
 Built with `/build-workflow-spec`, section by section, each section approved by the user on 2026-11-20. It describes the play already built in Clay (workspace 1206365, workbook `wb_0too2hqE6A9WA6UQCp8`), with the changes the approved sections call for. Method: [workflow-anatomy.md](../../../knowledge-base/playbooks/workflow-anatomy.md). Related idea: #11 "New hire" in [campaign-strategy.md](../campaign-strategy.md) (Tier 2). Separate from [intune-migration-file-shares](../intune-migration-file-shares/workflow-spec.md).
 
 **Read first**
 - **Weakest signal type.** The signal matrix scores new-joiner signals 1 out of 3 for urgency, with "no evidence it triggers purchases" ([signal-matrix.md](../../../context/icp/signal-matrix.md) U6). Campaign strategy suggests stacking it with a stronger signal. This spec doesn't stack it yet.
-- No sends until legal signs off the [compliance brief](../../../context/docs/compliance-cold-outreach.md), Hypergate sales answers the [partner-region memo](../../../context/docs/partner-region-policy.md), Hypergate approves [facts.md](../../../context/messaging/facts.md), and the 9 customer domains in the Exclusions table are filled.
+- Demo project: no real sends. In a real rollout, no sends until legal signs off the [compliance brief](../../../context/docs/compliance-cold-outreach.md), Hypergate sales answers the [partner-region memo](../../../context/docs/partner-region-policy.md), Hypergate approves [facts.md](../../../context/messaging/facts.md), and the 9 customer domains in the Exclusions table are filled.
 
 ---
 
@@ -131,7 +131,7 @@ Dropped (no cell): R1 = `other`, A1 = `not_relevant`, or any trigger gate false.
 
 A generic MDM or SSO vendor couldn't send either unchanged.
 
-**For `/campaign-copy`:** cell B's NTLM date is in the research ([market.md](../../../context/docs/research/market.md) §1.2) but not yet in [facts.md](../../../context/messaging/facts.md). Add it there as a claim pending Hypergate approval before writing copy.
+**For `/campaign-copy`:** cell B's NTLM date is in the research ([market.md](../../../context/docs/research/market.md) §1.2) but not yet in [facts.md](../../../context/messaging/facts.md). Add it there as a claim (not approved by Hypergate; demo project) before writing copy.
 
 ## 6. Variables contract [ENGINE]
 
@@ -142,7 +142,7 @@ A generic MDM or SSO vendor couldn't send either unchanged.
 | `{{job_title}}` | People `Job Title` (current title, from the search) | A, B |
 | `{{start_month}}` | C2: month name of `Start Date` | A, B (context only) |
 | `{{segment}}` | C1 | A, B (context only) |
-| `{{proof_point}}` | [facts.md](../../../context/messaging/facts.md) | None until Hypergate approves one |
+| `{{proof_point}}` | [facts.md](../../../context/messaging/facts.md) | None (demo project: no approved proof point) |
 | `{{e1l1}}`, `{{e1l2}}`, … | Copy-line formulas defined by `/campaign-copy`, each guarded by `Ready to Contact?` | A, B |
 | `{{sender_signature}}` | Static sequencer setting: sender name, legal entity, postal address, unsubscribe and privacy-notice link (compliance §12.3). Unknown until the sending entity is decided | A, B |
 
@@ -184,15 +184,15 @@ A generic MDM or SSO vendor couldn't send either unchanged.
 - [x] Engine/ICP markers on every section
 - [x] Cadence & channel declared
 
-**Next:** copy columns built in the People table on 2026-11-28 (`Clean Job Title`, `Clean Company`, `E1L1`, `E1L2`, `E2L1`, `LinkedIn DM`, each blank unless `Ready to Contact` is true; build guide Part 10). Facts F10 to F16 are pending Hypergate approval; nothing sends until the status-line blockers clear.
+**Next:** copy columns built in the People table on 2026-11-28 (`Clean Job Title`, `Clean Company`, `E1L1`, `E1L2`, `E2L1`, `LinkedIn DM`, each blank unless `Ready to Contact` is true; build guide Part 10). Facts F10 to F16 are not approved by Hypergate (demo project); in a real rollout, nothing would send until the status-line blockers clear.
 
 ---
 
 ## Copy
 
-Written with `/campaign-copy`. Every claim traces to [facts.md](../../../context/messaging/facts.md) (Variant B, F10 to F16), which is a draft pending Hypergate approval. No customer names: none are authorized, so no social-proof line. Variables follow section 6. `{{start_month}}` and `{{segment}}` stay internal: the opener names the new role, never the start month (iron law 1).
+Written with `/campaign-copy`. Every claim traces to [facts.md](../../../context/messaging/facts.md) (Variant B, F10 to F16), which is a draft not approved by Hypergate (demo project). No customer names: none are authorized, so no social-proof line. Variables follow section 6. `{{start_month}}` and `{{segment}}` stay internal: the opener names the new role, never the start month (iron law 1).
 
-**Campaign:** New in role, infrastructure and mobility. **Register:** signal play, technical peer voice. **Spelling:** American until Hypergate confirms.
+**Campaign:** New in role, infrastructure and mobility. **Register:** signal play, technical peer voice. **Spelling:** American (not confirmed by Hypergate; demo project).
 
 **Build note:** `{{job_title}}` is the raw search title. Add a free cleaning formula before the copy formulas go into Clay, so titles like "Infrastructure Architect | Azure | Hybrid" don't break the opener.
 

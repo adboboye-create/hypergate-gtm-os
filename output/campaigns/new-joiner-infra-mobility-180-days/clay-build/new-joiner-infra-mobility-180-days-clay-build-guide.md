@@ -6,7 +6,7 @@ A step-by-step guide to building [`workflow-spec.md`](../workflow-spec.md) in Cl
 
 > **This build already exists** in Clay (workspace 1206365, workbook `Hypergate · New joiner infra and mobility (180 days)`, links and results in [README.md](README.md)). It was brought in line with the spec on 2026-11-20. The column names below are the real ones in that workbook, so you can use this guide to rebuild it, audit it, or extend it.
 
-> **Nothing sends yet.** The spec's status line says no sends until legal signs off the compliance brief, Hypergate sales answers the partner-region memo, Hypergate approves `facts.md`, and the 9 customer domains in the Exclusions table are filled. Copy is approved (COPY-APPROVED 2026-11-28) and its line formulas are in the People table (Part 10); facts F10 to F16 are still pending Hypergate approval.
+> **Nothing sends.** This is a demo project, not affiliated with Hypergate. In a real rollout, the spec's status line says no sends until legal signs off the compliance brief, Hypergate sales answers the partner-region memo, Hypergate approves `facts.md`, and the 9 customer domains in the Exclusions table are filled. Copy is approved (COPY-APPROVED 2026-11-28) and its line formulas are in the People table (Part 10); facts F10 to F16 are not approved by Hypergate (demo project).
 
 ---
 

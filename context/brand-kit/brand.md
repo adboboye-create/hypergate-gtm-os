@@ -17,7 +17,7 @@ How we write for Hypergate (our rules, drawn from the above):
 - Name the real thing: Kerberos, domain controllers, the EMM, the Microsoft KB number.
 - Plain claims, no superlatives without proof.
 - No em dashes (house rule; the site uses them, voice.md §9).
-- Fix the site's typos and pick one spelling style; the site mixes British and American (voice.md §9). Spelling choice: to confirm with Hypergate.
+- Fix the site's typos and pick one spelling style; the site mixes British and American (voice.md §9). Spelling choice: not confirmed (demo project); drafts use American.
 - Use "seamless" sparingly; it is on almost every page (voice.md §5, §9).
 
 ## Key phrases from Hypergate's own copy

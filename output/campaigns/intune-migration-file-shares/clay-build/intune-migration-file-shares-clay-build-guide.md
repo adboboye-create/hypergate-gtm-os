@@ -4,7 +4,7 @@ A step-by-step guide to building [`workflow-spec.md`](../workflow-spec.md) in Cl
 
 > **Don't skip the checks.** The most common Clay mistake is running a column on hundreds of rows before checking it worked on one. Every step below ends with a check. If a check fails, fix it before moving on.
 
-> **Nothing sends from this build yet.** The spec's status line says there are no sends until three things happen: legal signs off the compliance brief, Hypergate sales answers the partner-region memo, and Hypergate approves the claims in `facts.md` (F1 to F9). You build everything, including the sequencer step, and run nothing that sends.
+> **Nothing sends from this build.** This is a demo project, not affiliated with Hypergate. In a real rollout, the spec's status line says there are no sends until three things happen: legal signs off the compliance brief, Hypergate sales answers the partner-region memo, and Hypergate approves the claims in `facts.md` (F1 to F9). You build everything, including the sequencer step, and run nothing that sends.
 
 ---
 

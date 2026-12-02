@@ -1,6 +1,6 @@
 # Hypergate: Authorized Copy Facts
 
-**Status:** DRAFT v0.1. Every claim below is taken word for word, or close to it, from Hypergate's own public pages and cited. **None is approved by Hypergate yet.** Copy written from this file stays draft until the "Approved by" column is filled in.
+**Status:** DRAFT v0.1. Every claim below is taken word for word, or close to it, from Hypergate's own public pages and cited. **None is approved by Hypergate: this is a demo project, not affiliated with Hypergate.** Copy written from this file stays draft; in a real rollout, the company would fill in the "Approved by" column.
 
 This file is the ONLY source of names, numbers and claims for prospect-facing copy (`/campaign-copy` FACTS GATE). Anything not listed here renders as `{{placeholder}}` in copy, never from memory and never invented.
 
@@ -12,7 +12,7 @@ This file is the ONLY source of names, numbers and claims for prospect-facing co
 
 | Field | Value |
 |---|---|
-| Sender name(s) | `{{sender_name}}`: unknown, to confirm with Hypergate |
+| Sender name(s) | `{{sender_name}}`: unknown (demo: no real sender) |
 | Title | `{{sender_title}}`: unknown |
 | Signature format | `{{sender_signature}}`, resolved by the sequencer: "First / Title / Hypergate" (proposed) |
 | Sender persona notes | First person singular. Technical peer writing to an IT admin, not a marketer (brand.md "How we write") |
@@ -61,7 +61,7 @@ Product one-liner (context, not copy): Kerberos SSO and on-prem file access for 
 
 ## Authorized social-proof names
 
-**None yet.** Every customer name stays out of copy until Hypergate approves it here.
+**None yet.** Every customer name stays out of copy (demo: no customer has approved being named).
 
 Candidates waiting for approval (do not use):
 
@@ -100,7 +100,7 @@ No Hypergate Files customer story exists ([case-studies.md](../docs/case-studies
 
 - Register: technical, plain, peer to peer. The voice of the 2026 Hypergate blog, not the old product pages ([brand.md](../brand-kit/brand.md)).
 - Hedges about the prospect: "my guess is", "could be off", "if that's how it works today".
-- Spelling: British or American still to confirm with Hypergate ([brand.md](../brand-kit/brand.md)). Draft copy uses American spelling for UK/US/CA sends.
+- Spelling: British or American not confirmed (demo project) ([brand.md](../brand-kit/brand.md)). Draft copy uses American spelling for UK/US/CA sends.
 - Subjects: lowercase, 3 to 5 words, no variables, same subject across the thread.
 
 ## CTA ladder

@@ -14,4 +14,4 @@ No Clay build exists for this workflow yet. The Clay workbook first linked here 
 
 ## Status
 
-- Not built. Nothing sends until legal signs off the compliance brief, Hypergate sales answers the partner-region memo and Hypergate approves `facts.md`.
+- Not built. Demo project: nothing sends. In a real rollout, nothing would send until legal signs off the compliance brief, the company's sales team answers the partner-region memo and the company approves `facts.md`.

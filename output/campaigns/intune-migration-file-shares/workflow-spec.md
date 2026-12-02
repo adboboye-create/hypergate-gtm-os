@@ -1,6 +1,6 @@
 # Workflow spec: Intune migration leaves file shares behind
 
-**Status:** COPY-APPROVED 2026-11-13 · section 2 contact titles and 180-day rule added 2026-11-17 (user) · Clay-readiness fixes applied 2026-11-17 (sections 2 to 7; trigger, routing cells and copy unchanged) · facts.md claims (F1 to F9) pending Hypergate approval · no sends until legal and partner decisions
+**Status:** COPY-APPROVED 2026-11-13 · section 2 contact titles and 180-day rule added 2026-11-17 (user) · Clay-readiness fixes applied 2026-11-17 (sections 2 to 7; trigger, routing cells and copy unchanged) · facts.md claims (F1 to F9) not approved by Hypergate (demo project) · no sends until legal and partner decisions
 
 Approval note: the user approved sections 1 to 3 and told Claude to "do the best thing" for the rest, so sections 4 to 7 are Claude's recommendations, approved by delegation. Re-open any section before `/campaign-copy` if it needs a change.
 
@@ -8,7 +8,7 @@ Built with `/build-workflow-spec` from idea #1 in [campaign-strategy.md](../camp
 
 **Read first**
 - No sends until legal signs off the compliance brief and Hypergate sales answers the partner-region memo ([gtm-system.md, Open decisions 2 and 3](../../../context/docs/gtm-system.md)).
-- Claims come only from [facts.md](../../../context/messaging/facts.md) (draft, F1 to F9 pending Hypergate approval). It has no authorized customer names, so no proof point appears in the copy.
+- Claims come only from [facts.md](../../../context/messaging/facts.md) (draft, F1 to F9 not approved by Hypergate: demo project). It has no authorized customer names, so no proof point appears in the copy.
 - Sections 1 to 7 are the structure. The approved copy (written with `/campaign-copy`) is under "Copy" at the end.
 
 ---
@@ -209,15 +209,15 @@ Internal only, never in copy: `job_url`, `job_posted_date`, `r1_match_count`, `h
 - [x] Engine/ICP markers on every section
 - [x] Cadence & channel declared
 
-**Next:** get facts.md approved by Hypergate, choose the email and LinkedIn tools, then export the copy and run `/campaign-qa`.
+**Next (in a real rollout; this is a demo project):** get facts.md approved by Hypergate, choose the email and LinkedIn tools, then export the copy and run `/campaign-qa`.
 
 ---
 
 ## Copy
 
-Written with `/campaign-copy`. Every claim traces to [facts.md](../../../context/messaging/facts.md) (F1 to F9), which is a draft pending Hypergate approval. No customer names: none are authorized. Variables follow section 6.
+Written with `/campaign-copy`. Every claim traces to [facts.md](../../../context/messaging/facts.md) (F1 to F9), which is a draft not approved by Hypergate (demo project). No customer names: none are authorized. Variables follow section 6.
 
-**Campaign:** Intune migration leaves file shares behind. **Register:** signal play, technical peer voice. **Spelling:** American until Hypergate confirms.
+**Campaign:** Intune migration leaves file shares behind. **Register:** signal play, technical peer voice. **Spelling:** American (not confirmed by Hypergate; demo project).
 
 ### Email 1 (day 1, new thread). Approved 2026-11-13
 
