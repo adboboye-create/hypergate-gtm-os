@@ -15,6 +15,8 @@ Clay People table (t_0torupffE645kbSrVwk)
  |     -> keep 7 fields -> missing data? -> score >= 70?
  |     v
  |   Google Sheet "Hypergate.Clay leads", tab Leads  (append: 7 fields + route + reasons)
+ |     -> tab Runs  (one audit line per run: written or failed)
+ |     -> failed write: Gmail alert to me (fixed address, never a lead)
  |
  |-- HubSpot import (contacts with raw qualification fields)
        v
@@ -27,7 +29,8 @@ Clay People table (t_0torupffE645kbSrVwk)
 | From | To | How | Auth | Where the secret lives |
 |---|---|---|---|---|
 | Clay | n8n | HTTP API column, POST JSON | Header `X-Clay-Secret` | n8n credential store; Clay column header; local file outside the repo |
-| n8n | Google Sheets | Google Sheets node, append, map automatically | Google OAuth credential in n8n | n8n credential store |
+| n8n | Google Sheets | Google Sheets node, append, map automatically (tabs Leads and Runs) | Google OAuth credential in n8n | n8n credential store |
+| n8n | Gmail | Gmail node, send (failed writes only), fixed recipient | Google OAuth credential in n8n | n8n credential store |
 | Clay | HubSpot | Contact import with Clay fields as properties | HubSpot account | HubSpot |
 | Claude Code | Clay | rex SDK (browser session) | Session cookie | `tools/rex/clay-session.json` (Git-ignored) |
 | Claude Code | n8n | None (no API on this plan). JSON built here, imported by hand | n/a | n/a |
@@ -39,6 +42,5 @@ Clay People table (t_0torupffE645kbSrVwk)
 
 ## Known limits
 
-- The webhook answers 200 before the sheet write, so Clay can't see a failed write. Check the sheet row count after each send.
+- The webhook answers 200 before the sheet write, so Clay can't see a failed write. Failed writes now show in the `Runs` tab and send an email; still count the sheet rows after a big send.
 - Google write quota: send about 10 rows a minute. Sheet nodes retry 3 times.
-- No error alert or run log yet (stretch).

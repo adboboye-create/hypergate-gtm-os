@@ -1,6 +1,6 @@
 # Clay to Sheet: lead routing
 
-File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01; published 2026-12-02 (live). Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 12 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
+File: `clay-to-sheet.json`. Status: built 2026-12-01; imported into n8n Cloud (adeyemimi.app.n8n.cloud) on 2026-12-01; published 2026-12-02 (live); re-imported with the Runs log and alert (14 nodes) and published 2026-12-02. Validated with n8n-mcp 2.104.2 (`validate_workflow`, strict profile): valid, 0 errors, 10 warnings (see below). The sheet nodes use "Map Automatically" (field names match the header row); the file was updated to match after the first import cleared the manual mapping.
 
 ## Trigger
 
@@ -14,12 +14,15 @@ Authentication: Header Auth (added 2026-12-01). Header name `X-Clay-Secret`; the
 2. **Missing data?:** if `fit_score`, `email` or `company` is empty, or `fit_score` is not a number, the row goes to review. No score is guessed.
 3. **Score 70 or higher?:** `fit_score` 70 or more is hot; anything lower is other.
 4. **Route: review / hot / other:** sets `route` and a short `reasons` text.
-5. **Leads sheet: review / hot / other:** each route appends its row to the `Leads` tab (columns: the 7 fields, `route`, `reasons`).
+5. **Leads sheet: review / hot / other:** each route appends its row to the `Leads` tab (columns: the 7 fields, `route`, `reasons`). Retry on fail (3 tries, 5 s); on error, the row goes to the error output instead of stopping.
+6. **Run: written / Run: write failed:** builds one audit line: `run_at`, `execution_id`, `route`, `fit_score`, `status` (written or failed), `error_message`. On a failed write, `route` comes from which Route node ran and `fit_score` from Keep Clay fields (n8n's error output carries only the error).
+7. **Runs sheet:** appends the audit line to the `Runs` tab (same 6 headers).
+8. **Alert: email me** (failed writes only): Gmail sends one email to a fixed address set in n8n (not stored here), with route, fit_score, error, execution id and time. It never emails a lead: the recipient is fixed, not read from the row.
 
 ## Before import
 
-- Credentials: a Google Sheets credential in n8n, chosen on the 3 sheet nodes. None is stored in the file.
-- Sheet: pick the spreadsheet on the 3 sheet nodes (left empty on purpose). The `Leads` tab needs a header row: first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons.
+- Credentials: a Google Sheets credential on the 4 sheet nodes and a Gmail credential on Alert: email me, chosen in n8n. None is stored in the file. Replace the placeholder `replace-with-your-email@example.com` in Alert: email me with your own address.
+- Sheet: pick the spreadsheet on the 4 sheet nodes (left empty on purpose). The `Leads` tab needs a header row: first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons. The `Runs` tab: run_at, execution_id, route, fit_score, status, error_message.
 - `fit_score` is defined in Clay (see "Clay side" below). Rows without an email (LinkedIn-only) go to review by design.
 - Import inactive. Ask before activating or test-sending real Clay rows (CLAUDE.md rule 4).
 
@@ -55,6 +58,22 @@ Spreadsheet: "Hypergate.Clay leads" in the user's Google account (chosen in n8n,
 - 1 row, then the other 125. Clay showed 200 for all 126, but only 47 reached the sheet: n8n answers 200 on receipt, and the Google Sheets appends then failed, most likely on Google's write-per-minute quota (each append reads the header and writes). The missing rows were matched by LinkedIn URL and re-sent only those (10 per 20 s, then 1 per 5 s). Result: 126 rows, no duplicates: 39 hot, 30 other, 57 review.
 - Hot is 39, not 53: the 14 ready-to-contact rows without an email (LinkedIn only) go to review by design.
 - Fixed: Retry On Fail turned on for the 3 sheet nodes (user, in n8n). Still send from Clay in small batches (about 10 rows a minute) and check the row count after. A 200 from the webhook does not mean the row was written.
+
+## Runs log and alert test (2026-12-02, production URL, fake rows)
+
+| Sent | Expected | Result |
+|---|---|---|
+| fit_score 80, all fields | Leads hot, 1 Runs line "written" | Leads hot; Runs got the line 3 times (bug, see below) |
+| fit_score 90, all fields (after fix) | Leads hot, 1 Runs line "written" | as expected (execution 269) |
+| fit_score 80, job title of 50,001 characters (Google rejects cells over 50,000) | nothing in Leads, Runs "failed", alert email | as expected (execution 270); email arrived, but route and fit_score were empty |
+| same, after the route/fit_score fix | Runs "failed" with hot and 80 | as expected (execution 272) |
+
+Bugs found and fixed:
+- **Runs lines tripled.** The audit field was first called `error`. With Retry On Fail on, n8n treats an output item with an `error` field as a failed step and retries, so each line was appended 3 times. Renamed to `error_message` (JSON, n8n and the Runs header).
+- **Empty route and fit_score on failed lines.** The error output carries only the error, not the lead. Run: write failed now reads them from the earlier nodes.
+- **"Error: Error:" in the email.** The word was typed twice in the n8n message box; fixed in n8n.
+
+All test rows were deleted afterwards: Leads holds the 126 Clay rows, Runs holds the header only. Alert test method: a 50,001-character field fails the write without touching the sheet (renaming the tab does not work: nodes picked "From list" keep the tab by ID).
 
 ## n8n workflow ID
 

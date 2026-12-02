@@ -382,7 +382,8 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -500,7 +501,8 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -618,7 +620,228 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0618ce5-36ac-4b0a-af09-8272cd8a76d4",
+              "name": "run_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "id": "2afda564-b10e-449f-92e6-f892664f70f6",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "52cc9514-33b5-45ef-8b78-207968b2fc6b",
+              "name": "route",
+              "type": "string",
+              "value": "={{ $json.route ?? '' }}"
+            },
+            {
+              "id": "522a037a-ba1d-440c-9214-de0fc56485cb",
+              "name": "fit_score",
+              "type": "string",
+              "value": "={{ $json.fit_score ?? '' }}"
+            },
+            {
+              "id": "9700da0c-1b4e-4681-8d67-7e8721691c38",
+              "name": "status",
+              "type": "string",
+              "value": "written"
+            },
+            {
+              "id": "489ca229-205e-40b9-89c8-413ad903dff0",
+              "name": "error_message",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "e461b1d9-bff4-432f-9603-c8d5094b2800",
+      "name": "Run: written",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1320,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cbde5b09-6c9c-42ff-8207-ad309732052e",
+              "name": "run_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "id": "142aeb17-be30-4ad2-bb73-09687fd61954",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "8320b780-88a4-4af7-8fdc-a0c9ab8d86b2",
+              "name": "route",
+              "type": "string",
+              "value": "={{ $('Route: hot').isExecuted ? 'hot' : $('Route: other').isExecuted ? 'other' : 'review' }}"
+            },
+            {
+              "id": "d2082a6c-87ab-438d-874e-7626d611b804",
+              "name": "fit_score",
+              "type": "string",
+              "value": "={{ $('Keep Clay fields').item.json.fit_score ?? '' }}"
+            },
+            {
+              "id": "b1c41cba-6544-49e4-a524-2fd691b3386e",
+              "name": "status",
+              "type": "string",
+              "value": "failed"
+            },
+            {
+              "id": "6e2e2c63-b2c2-4f3d-ae31-0064d6ab0b7d",
+              "name": "error_message",
+              "type": "string",
+              "value": "={{ $json.error?.message ?? String($json.error ?? 'sheet write failed') }}"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "40c266b9-4722-4b8c-aaa8-59aff69df538",
+      "name": "Run: write failed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1320,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Runs",
+          "cachedResultName": "Runs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_at",
+              "displayName": "run_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "route",
+              "displayName": "route",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fit_score",
+              "displayName": "fit_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d3a21fe7-fb35-4acc-82d8-f4bab460bc6b",
+      "name": "Runs sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        320
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "replace-with-your-email@example.com",
+        "subject": "Clay to Sheet: a lead was not written to the sheet",
+        "emailType": "text",
+        "message": "=A Clay lead could not be written to the Leads tab after 3 tries.\n\nRoute: {{ $json.route }}\nfit_score: {{ $json.fit_score }}\nError: {{ $json.error_message }}\nn8n execution: {{ $json.execution_id }}\nTime: {{ $json.run_at }}\n\nOpen n8n > Executions to see the row and re-send it from Clay.",
+        "options": {}
+      },
+      "id": "edf5fa08-06ad-4231-aec7-371eaa92ae63",
+      "name": "Alert: email me",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        620
+      ],
+      "webhookId": "32b8b110-59cb-4780-a8b2-a430fb32f460"
     }
   ],
   "connections": {
@@ -707,6 +930,87 @@
         [
           {
             "node": "Leads sheet: other",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leads sheet: review": {
+      "main": [
+        [
+          {
+            "node": "Run: written",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run: write failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leads sheet: hot": {
+      "main": [
+        [
+          {
+            "node": "Run: written",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run: write failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leads sheet: other": {
+      "main": [
+        [
+          {
+            "node": "Run: written",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run: write failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run: written": {
+      "main": [
+        [
+          {
+            "node": "Runs sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run: write failed": {
+      "main": [
+        [
+          {
+            "node": "Runs sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert: email me",
             "type": "main",
             "index": 0
           }
