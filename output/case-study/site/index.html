@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Adeyemi Boboye">
+<meta property="og:title" content="New-Joiner Signal Engine">
+<meta property="og:description" content="GTM system case study by Adeyemi Boboye: a new-joiner outbound engine built in Clay, n8n, Google Sheets and HubSpot.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>New-Joiner Signal Engine</title>
+<meta name="description" content="Case study: an outbound GTM system for Kerberos SSO on managed phones, built in Clay, n8n, Google Sheets and HubSpot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column (66ch) with wide breakouts for the system map, funnel and tables. Gate codes (T1, G1-G8, R1, A1) recur as mono chips. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #56636f;
+  --line: #d5dce3;
+  --lane: #e9eef3;
+  --accent: #2346c9;
+  --accent-soft: #e4e9fb;
+  --held: #a8670a;
+  --held-soft: #fbf0dc;
+  --good: #1d7a4f;
+  --good-soft: #e0f2e8;
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --surface: #17202a; --ink: #e6ebf0; --muted: #9aa7b3; --line: #2c3946; --lane: #141c25;
+    --accent: #8ea6ff; --accent-soft: #1d2747; --held: #e7b05a; --held-soft: #33270f; --good: #6fd2a0; --good-soft: #11301f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #17202a; --ink: #e6ebf0; --muted: #9aa7b3; --line: #2c3946; --lane: #141c25;
+  --accent: #8ea6ff; --accent-soft: #1d2747; --held: #e7b05a; --held-soft: #33270f; --good: #6fd2a0; --good-soft: #11301f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.code { font-family: var(--font-mono); font-size: 0.82em; background: var(--accent-soft); color: var(--accent); padding: 0.05em 0.4em; border-radius: 4px; white-space: nowrap; }
+.code.held { background: var(--held-soft); color: var(--held); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Hero */
+header.hero { padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: flex; flex-direction: column; gap: 1.4rem; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 60ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; margin-top: 0.6rem; }
+.stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); min-width: 0; }
+.stat:first-child { border-left: 0; }
+.stat b { font-family: var(--font-display); font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat span { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.stat.zero b { color: var(--held); }
+.disclaimer { font-size: 0.85rem; color: var(--muted); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
+nav.toc a { text-decoration: none; color: var(--muted); }
+nav.toc a:hover { color: var(--accent); }
+
+/* Sections */
+section { padding-block: 56px 8px; }
+section > .wrap { display: flex; flex-direction: column; gap: 1.5rem; }
+.sec-head { display: flex; flex-direction: column; gap: 0.4rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.panel p, .panel li { font-size: 0.95rem; }
+ul.clean { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* System map */
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.map svg { display: block; width: 100%; min-width: 980px; height: auto; }
+.map .lane { fill: var(--lane); }
+.map .lane-label { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+.map .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.map .box.key { stroke: var(--accent); stroke-width: 1.8; }
+.map .box.held { fill: var(--held-soft); stroke: var(--held); stroke-dasharray: 4 3; }
+.map .box.plan { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 5 4; }
+.map .t { fill: var(--ink); font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+.map .s { fill: var(--muted); font-family: var(--font-mono); font-size: 10.5px; }
+.map .n { fill: var(--accent); font-family: var(--font-display); font-size: 13px; font-weight: 800; }
+.map .nh { fill: var(--held); font-family: var(--font-display); font-size: 13px; font-weight: 800; }
+.map .tool { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; fill: var(--accent); }
+.map .edge { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.map .edge.dash { stroke-dasharray: 5 4; }
+.map .arrowhead { fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.85rem; color: var(--muted); padding: 12px 18px; border-top: 1px solid var(--line); }
+.legend i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1.5px solid var(--line); background: var(--surface); }
+.legend i.key { border-color: var(--accent); }
+.legend i.held { border: 1.5px dashed var(--held); background: var(--held-soft); }
+.legend i.plan { border: 1.5px dashed var(--muted); background: var(--bg); }
+
+.wb { margin: 0; background: #1b1b1c; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.wb { width: min(1440px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.wb-scroll { overflow-x: auto; }
+.wb svg { display: block; width: 100%; min-width: 900px; height: auto; }
+.wb .legend { background: var(--surface); }
+/* Stage walkthrough */
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stage { border-top: 2px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.stage .tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.stage p { font-size: 0.95rem; }
+
+/* Funnel */
+.funnel { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.frow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3.2rem; gap: 14px; align-items: center; }
+.frow .lbl { font-size: 0.9rem; line-height: 1.3; }
+.frow .lbl small { display: block; color: var(--muted); font-size: 0.78rem; }
+.track { height: 22px; background: var(--lane); border-radius: 4px; overflow: hidden; }
+.bar { height: 100%; background: var(--accent); border-radius: 4px; }
+.bar.end { background: var(--good); }
+.frow .v { font-family: var(--font-mono); font-size: 0.95rem; text-align: right; font-variant-numeric: tabular-nums; }
+.fnote { font-size: 0.82rem; color: var(--muted); }
+
+/* Tables */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 600; }
+
+/* Build links */
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.link { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); min-width: 0; }
+.link:hover { border-color: var(--accent); }
+.link .eyebrow { color: var(--accent); }
+.link b { font-family: var(--font-display); font-size: 1.05rem; }
+.link span { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Broke list */
+.broke { display: flex; flex-direction: column; }
+.bk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.bk:last-child { border-bottom: 1px solid var(--line); }
+.bk h3 { font-size: 1rem; }
+.bk p { font-size: 0.93rem; color: var(--muted); }
+.bk .fix { color: var(--ink); }
+.bk .fix::before { content: "Fix: "; font-family: var(--font-mono); font-size: 0.78rem; color: var(--good); letter-spacing: 0.04em; }
+
+/* Email sample */
+.email { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.email .subj { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+
+/* Next */
+ol.next { margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
+ol.next li { counter-increment: n; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 12px; }
+ol.next li::before { content: counter(n); font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--accent); line-height: 1.3; }
+ol.next li p { font-size: 0.97rem; }
+
+footer { padding-block: 56px 0; }
+footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { border-left: 0; border-top: 1px solid var(--line); }
+  .stat:nth-child(-n+2) { border-top: 0; }
+  .stat:nth-child(even) { border-left: 1px solid var(--line); }
+  .stat:last-child { grid-column: 1 / -1; border-left: 0; }
+  .two, .stages, .links, .bk { grid-template-columns: minmax(0, 1fr); }
+  .bk { gap: 6px; }
+  .frow { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .frow .track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar { transform-origin: left; animation: grow 0.9s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0.04); } to { transform: scaleX(1); } }
+}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">GTM system case study by Adeyemi Boboye for Treford GTM Engineering Bootcamp</p>
+    <h1>New-Joiner Signal Engine</h1>
+    <p class="lede">An outbound system for <strong>Hypergate</strong>, which sells Kerberos single sign-on for managed Android and iOS phones. It finds people who just took over mobility or infrastructure at a regulated organisation, qualifies them with free gates and one AI check, and hands them to <strong>Clay Audiences, n8n and HubSpot</strong> with the same rule everywhere.</p>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>126</b><span>new joiners pulled from a free Clay search</span></div>
+      <div class="stat" role="listitem"><b>53</b><span>passed all 8 checks (Ready to Contact)</span></div>
+      <div class="stat" role="listitem"><b>26</b><span>with a sendable, verified work email</span></div>
+      <div class="stat" role="listitem"><b>~335</b><span>Clay credits spent, about 5.9 per ready contact</span></div>
+      <div class="stat zero" role="listitem"><b>0</b><span>emails sent: sending waits on legal and Hypergate sign-off</span></div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#problem">The company and the problem</a>
+      <a href="#icp">ICP and signal</a>
+      <a href="#system">The system</a>
+      <a href="#build">The build</a>
+      <a href="#results">What worked and what broke</a>
+      <a href="#next">What I'd do next</a>
+    </nav>
+    <p class="disclaimer">Built as a course project. Not affiliated with, endorsed by or speaking for Hypergate or Papers AG. Company facts come from public sources cited in the repo; nothing here is approved by Hypergate.</p>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">01 · The company and the problem</p>
+      <h2>A narrow product with buyers you can't see from outside</h2>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>Who Hypergate sells to</h3>
+        <p>Hypergate, built by Papers AG in Zug, sells two products: <b>Authenticator</b> (Kerberos SSO plus self-service AD password reset) and <b>Files</b> (SMB and NetApp shares on phones). Both run through the customer's own EMM and Active Directory, with no extra servers and no cloud broker.</p>
+        <p>The core claim: Android Enterprise has no built-in Kerberos SSO, so staff type their domain password into every app. Buyers are government bodies, banks, insurers and law firms that run on-prem or hybrid AD.</p>
+      </div>
+      <div class="panel">
+        <h3>The GTM challenge</h3>
+        <ul class="clean">
+          <li>The must-haves (on-prem AD, Kerberos apps, NTLM on mobile) <b>can't be seen from outside</b>. Fit gets confirmed on the first call, not before it.</li>
+          <li>The buyer group is small and spread across countries with different cold-outreach rules (Germany and Austria are opt-in for B2B email; Canada needs CASL compliance).</li>
+          <li>Hypergate sells through partners where they exist, so some regions need a routing decision before anyone writes.</li>
+          <li>Last public traction is self-reported from January 2024: over 50 paying customers. Pricing is unknown.</li>
+        </ul>
+        <p>The system has to find the few right people at the right moment, prove fit cheaply, and keep every send compliant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="icp">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">02 · ICP and signal</p>
+      <h2>Target the person who just inherited the phone fleet</h2>
+    </div>
+    <div class="col stack">
+      <p><b>Signal:</b> a person started their current role in the last 180 days, at a regulated organisation with 201 to 5,000 staff, in a role that owns mobility or infrastructure. Someone new in that seat is likely reviewing the estate they inherited, and this year that estate includes Microsoft's NTLM phase-out.</p>
+      <p><b>Why this signal:</b> Clay's Find People search returns it for free, it names a person directly rather than a company, and it covers both personas. That let me build and measure the whole downstream pipeline cheaply. It is also the weakest signal in my own scoring (urgency 1 of 3, with no evidence that new hires trigger purchases), so the pipeline is built to be reused by stronger signals next.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Layer</th><th>Rule</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>Trigger</td><td>Started current role 180 days ago or less (internal moves count)</td><td><span class="code">T1</span></td></tr>
+          <tr><td>Size and industry</td><td>201 to 5,000 staff; banking, financial services, insurance, government, public safety, oil and gas, law</td><td><span class="code">G1</span> <span class="code">G2</span></td></tr>
+          <tr><td>Market</td><td>UK, Switzerland, France, US by email and LinkedIn; Canada LinkedIn only; Germany and Austria held</td><td><span class="code">G3</span></td></tr>
+          <tr><td>Exclusions</td><td>Not a customer, not one of 28 partners, not contacted in 90 days, not junior, not an agency</td><td><span class="code">G4</span> <span class="code">G5</span> <span class="code">G6</span></td></tr>
+          <tr><td>Public sector</td><td>Held from email until legal answers on open tenders; LinkedIn allowed</td><td><span class="code held">G7</span></td></tr>
+          <tr><td>Title router</td><td>Mobility titles (EUC, MDM, Endpoint, Intune) route to cell A; architects and systems engineers to cell B; data protection officers held</td><td><span class="code">R1</span></td></tr>
+          <tr><td>AI role check</td><td>GPT-4.1 Mini reads title, industry and company description; passes mobile_endpoint, identity_access or infrastructure_it; unclear is held</td><td><span class="code">A1</span></td></tr>
+          <tr><td>Per company</td><td>At most 2 contacts, mobility champion first</td><td><span class="code">G8</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack">
+      <h3>Countries: who was found and how they can be contacted</h3>
+      <p class="col" style="font-size:0.95rem;color:var(--muted)">Nobody has been contacted yet (0 sent). This is where the 126 people found by the search are based, and what the market rule <span class="code">G3</span> allows for each country.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Country</th><th class="r">People found</th><th>Channel allowed</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>United Kingdom</td><td class="r">62</td><td>Email and LinkedIn</td><td>Opt-out for corporate addresses (PECR), with sender ID and opt-out</td></tr>
+          <tr><td>Canada</td><td class="r">20</td><td>LinkedIn only</td><td>CASL: guessed emails don't count as implied consent</td></tr>
+          <tr><td>Germany</td><td class="r">19</td><td><span class="code held">Held</span></td><td>B2B email is opt-in, and courts treat LinkedIn messages as email</td></tr>
+          <tr><td>Switzerland</td><td class="r">19</td><td>Email and LinkedIn</td><td>Individual, low-volume emails only; legal still to confirm</td></tr>
+          <tr><td>France</td><td class="r">6</td><td>Email and LinkedIn</td><td>Opt-out for professionals when the message relates to their job</td></tr>
+          <tr><td>United States</td><td class="r">0</td><td>Email and LinkedIn</td><td>CAN-SPAM opt-out; in scope but not yet pulled (234 matches in a live search)</td></tr>
+          <tr><td>Austria</td><td class="r">0</td><td><span class="code held">Held</span></td><td>B2B email is opt-in</td></tr>
+          <tr class="total"><td>Total</td><td class="r">126</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fnote col">Counts from Clay on 2026-11-24: two pulls of 87 (UK 50, Canada 17, Germany 12, Switzerland 8) plus a third of 39 (UK 12, Switzerland 11, Germany 7, France 6, Canada 3). Channel rules come from the compliance brief for legal in the repo, which is research, not legal advice.</p>
+    <div class="two">
+      <div class="panel">
+        <p class="eyebrow">Cell A · Mobility · champion</p>
+        <p>Angle: Android Enterprise has no built-in Kerberos SSO. Hypergate gives phones native Kerberos sign-in to their own AD, set up from the EMM they already run. Asked as a question, because we can't see their setup.</p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Cell B · Infrastructure · influencer</p>
+        <p>Angle: Microsoft is phasing out NTLM, and on phones NTLM was often the real path to on-prem SharePoint and file shares. Hypergate gives phones Kerberos to their own domain controllers, with no Entra ID in the path.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">03 · The system</p>
+      <h2>One rule, three hand-offs</h2>
+      <p class="col">The Clay People table holds the logic. Its output feeds Clay Audiences (to keep one record per person and chase missing emails), n8n (to route every lead to a sheet and alert on hot ones) and HubSpot (to run the same qualification rule as a lifecycle workflow). Numbers on the boxes are real counts from the latest run.</p>
+    </div>
+
+    <figure class="wb">
+      <div class="wb-scroll"><svg viewBox="-340 0 1990 1036" role="img" aria-labelledby="wbT wbD" font-family="'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif"><title id="wbT">Whiteboard of the Hypergate GTM system, as built</title><desc id="wbD">Four lanes. 1: free Clay search, exclusions, companies, free gates, AI role check. 2: Ready to Contact (53 of 126), route by title, email waterfall, Ready for Email (26), copy columns; 61 held and 12 dropped. 3: the Clay People table feeds Clay Audiences and a Workflow, n8n and Google Sheets, and HubSpot. 4, designed but not live: sequence, reply handling, weekly learnings, next monthly pull; sending is blocked until sign-off. Blue boxes are the same 8-check rule in Clay, n8n and HubSpot.</desc><defs><marker id="wbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9cacd"/></marker></defs><rect x="-340" y="0" width="1990" height="1036" fill="#1b1b1d"/><rect x="-24" y="20" width="1484" height="126" rx="12" fill="#232326" stroke="#3a3b3f" stroke-width="1.5"/><rect x="-24" y="206" width="1484" height="234" rx="12" fill="#232326" stroke="#3a3b3f" stroke-width="1.5"/><rect x="-24" y="500" width="1484" height="330" rx="12" fill="#232326" stroke="#3a3b3f" stroke-width="1.5"/><rect x="-24" y="890" width="1484" height="126" rx="12" fill="#232326" stroke="#3a3b3f" stroke-width="1.5"/><rect x="0" y="44" width="236" height="78" rx="10" fill="#d9dadc"/><text x="118.0" y="69.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Find People search</text><text x="118.0" y="88.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">free · new in role ≤ 180 days</text><text x="118.0" y="107.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">126 people</text><rect x="300" y="44" width="236" height="78" rx="10" fill="#d9dadc"/><text x="418.0" y="69.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Exclusions lookup</text><text x="418.0" y="88.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">free · customers, 28 partners,</text><text x="418.0" y="107.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">contacted in last 90 days</text><rect x="600" y="44" width="236" height="78" rx="10" fill="#d9dadc"/><text x="718.0" y="69.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Companies table</text><text x="718.0" y="88.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">dedupe on domain, enrich</text><text x="718.0" y="107.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">1 credit each · 111 companies</text><rect x="900" y="44" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1018.0" y="69.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Free gates</text><text x="1018.0" y="88.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">T1, G1-G8, R1 title router</text><text x="1018.0" y="107.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">113 pass company gates</text><rect x="1200" y="44" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1318.0" y="69.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">A1 AI role check</text><text x="1318.0" y="88.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">gpt-4.1-mini · 0.2 credits/row</text><text x="1318.0" y="107.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">72 eligible</text><rect x="1200" y="230" width="236" height="78" rx="10" fill="#82aaf5"/><text x="1318.0" y="255.0" text-anchor="middle" fill="#0f1f3d" font-size="14.5" font-weight="600">Ready to Contact?</text><text x="1318.0" y="274.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">all 8 checks, max 2/company</text><text x="1318.0" y="293.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">53 of 126</text><rect x="1200" y="372" width="236" height="44" rx="10" fill="#eb9a4c"/><text x="1318.0" y="389.5" text-anchor="middle" fill="#2b1705" font-size="13.5" font-weight="400">Held 61: DE, AT, DPO, unclear</text><text x="1318.0" y="408.5" text-anchor="middle" fill="#2b1705" font-size="13.5" font-weight="400">Dropped 12: off-ICP</text><rect x="900" y="230" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1018.0" y="255.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Route by title</text><text x="1018.0" y="274.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Cell A Mobility: 8</text><text x="1018.0" y="293.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Cell B Infrastructure: 45</text><rect x="600" y="230" width="236" height="78" rx="10" fill="#d9dadc"/><text x="718.0" y="255.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Email waterfall</text><text x="718.0" y="274.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">5 finders + Findymail verify</text><text x="718.0" y="293.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">29 found · ~2.7 credits each</text><rect x="300" y="230" width="236" height="78" rx="10" fill="#d9dadc"/><text x="418.0" y="255.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Ready for Email?</text><text x="418.0" y="274.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">market, not public sector,</text><text x="418.0" y="293.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">domain matches · 26</text><rect x="0" y="230" width="236" height="78" rx="10" fill="#d9dadc"/><text x="118.0" y="255.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Copy columns</text><text x="118.0" y="274.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">approved lines rendered</text><text x="118.0" y="293.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">free · 53 of 53 filled</text><rect x="0" y="524" width="236" height="282" rx="10" fill="#d9dadc"/><text x="118.0" y="622.5" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Clay People table</text><text x="118.0" y="641.5" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">126 rows</text><text x="118.0" y="679.5" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">source for every hand-off:</text><text x="118.0" y="698.5" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Audiences, n8n, HubSpot</text><text x="118.0" y="717.5" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">and the sequencer</text><rect x="300" y="524" width="236" height="78" rx="10" fill="#d9dadc"/><text x="418.0" y="549.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Load to Audiences</text><text x="418.0" y="568.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">routine, matched on LinkedIn</text><text x="418.0" y="587.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">126 records + 7 fields</text><rect x="600" y="524" width="236" height="78" rx="10" fill="#d9dadc"/><text x="718.0" y="549.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Dynamic segment</text><text x="718.0" y="568.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Ready, email market,</text><text x="718.0" y="587.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">no email yet · started at 6</text><rect x="900" y="524" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1018.0" y="549.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Clay Workflow</text><text x="1018.0" y="568.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Wiza find, Findymail verify</text><text x="1018.0" y="587.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">runs on segment entry</text><rect x="1200" y="524" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1318.0" y="549.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Write back</text><text x="1318.0" y="568.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">1 found, 3 unverified, 2 none</text><text x="1318.0" y="587.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">~15 credits for 8 runs</text><rect x="300" y="626" width="236" height="78" rx="10" fill="#d9dadc"/><text x="418.0" y="651.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">n8n webhook</text><text x="418.0" y="670.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">POST 7 fields + fit_score</text><text x="418.0" y="689.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">secret header, else 403</text><rect x="600" y="626" width="236" height="78" rx="10" fill="#d9dadc"/><text x="718.0" y="651.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Missing data?</text><text x="718.0" y="670.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">checked first, never scored</text><text x="718.0" y="689.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">yes: review · 57</text><rect x="900" y="626" width="236" height="78" rx="10" fill="#82aaf5"/><text x="1018.0" y="651.0" text-anchor="middle" fill="#0f1f3d" font-size="14.5" font-weight="600">fit_score ≥ 70?</text><text x="1018.0" y="670.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">100 only if all 8 checks pass</text><text x="1018.0" y="689.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">hot 39 · other 30</text><rect x="1200" y="626" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1318.0" y="651.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Google Sheet + alerts</text><text x="1318.0" y="670.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Leads + Runs tabs · 126 rows</text><text x="1318.0" y="689.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">Slack on hot, Gmail on fail</text><rect x="300" y="728" width="236" height="78" rx="10" fill="#d9dadc"/><text x="418.0" y="753.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Lead</text><text x="418.0" y="772.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">import, raw Clay fields</text><text x="418.0" y="791.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">48 test contacts</text><rect x="600" y="728" width="236" height="78" rx="10" fill="#82aaf5"/><text x="718.0" y="753.0" text-anchor="middle" fill="#0f1f3d" font-size="14.5" font-weight="600">Workflow 1: same rule</text><text x="718.0" y="772.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">MQL, owner, task in 2 days</text><text x="718.0" y="791.0" text-anchor="middle" fill="#0f1f3d" font-size="13.5" font-weight="400">41 of 41 matched Clay</text><rect x="900" y="728" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1018.0" y="753.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">SQL</text><text x="1018.0" y="772.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">buyer replied with interest</text><text x="1018.0" y="791.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">set by the owner</text><rect x="1200" y="728" width="236" height="78" rx="10" fill="#d9dadc"/><text x="1318.0" y="753.0" text-anchor="middle" fill="#17181a" font-size="14.5" font-weight="600">Workflow 2: SQL to Deal</text><text x="1318.0" y="772.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">deal opened, Opportunity,</text><text x="1318.0" y="791.0" text-anchor="middle" fill="#17181a" font-size="13.5" font-weight="400">then Customer on close</text><rect x="0" y="914" width="236" height="78" rx="10" fill="#1b1b1d" stroke="#e6e6e8" stroke-width="1.6"/><text x="118.0" y="939.0" text-anchor="middle" fill="#ececee" font-size="14.5" font-weight="600">Sequence</text><text x="118.0" y="958.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">E1 d1 · LinkedIn d2 · E2 d4</text><text x="118.0" y="977.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">DM d7 · E3 d10</text><rect x="300" y="914" width="236" height="78" rx="10" fill="#1b1b1d" stroke="#e6e6e8" stroke-width="1.6"/><text x="418.0" y="939.0" text-anchor="middle" fill="#ececee" font-size="14.5" font-weight="600">Reply handling</text><text x="418.0" y="958.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">reply: stop both contacts</text><text x="418.0" y="977.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">no reply: suppress 90 days</text><rect x="600" y="914" width="236" height="78" rx="10" fill="#1b1b1d" stroke="#e6e6e8" stroke-width="1.6"/><text x="718.0" y="939.0" text-anchor="middle" fill="#ececee" font-size="14.5" font-weight="600">Weekly learnings</text><text x="718.0" y="958.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">reply rate per cell</text><text x="718.0" y="977.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">written to the Context OS</text><rect x="900" y="914" width="236" height="78" rx="10" fill="#1b1b1d" stroke="#e6e6e8" stroke-width="1.6"/><text x="1018.0" y="939.0" text-anchor="middle" fill="#ececee" font-size="14.5" font-weight="600">Next monthly pull</text><text x="1018.0" y="958.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">updated ICP, signals, copy</text><text x="1018.0" y="977.0" text-anchor="middle" fill="#ececee" font-size="13.5" font-weight="400">feed lane 1 again</text><rect x="1200" y="914" width="236" height="78" rx="10" fill="#eb9a4c"/><text x="1318.0" y="939.0" text-anchor="middle" fill="#2b1705" font-size="14.5" font-weight="600">Send blocked until</text><text x="1318.0" y="958.0" text-anchor="middle" fill="#2b1705" font-size="13.5" font-weight="400">legal, partner regions,</text><text x="1318.0" y="977.0" text-anchor="middle" fill="#2b1705" font-size="13.5" font-weight="400">facts approval, customer list</text><path d="M1318.0,122 V230" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M536,767.0 H600" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M236,83.0 H300" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M300,269.0 H236" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M236,953.0 H300" fill="none" stroke="#c9cacd" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#wbah)"/><path d="M536,953.0 H600" fill="none" stroke="#c9cacd" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#wbah)"/><path d="M1318.0,308 V372" fill="none" stroke="#c9cacd" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#wbah)"/><path d="M536,83.0 H600" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M836,767.0 H900" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M1200,269.0 H1136" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M118.0,308 V524" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M536,563.0 H600" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M836,665.0 H900" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M1136,665.0 H1200" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M836,563.0 H900" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M236,665.0 H268.0 V563.0 H300" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M236,665.0 H300" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M1136,563.0 H1200" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M536,665.0 H600" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M236,665.0 H268.0 V767.0 H300" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M1136,767.0 H1200" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M836,953.0 H900" fill="none" stroke="#c9cacd" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#wbah)"/><path d="M900,269.0 H836" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M836,83.0 H900" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M1136,83.0 H1200" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M600,269.0 H536" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><path d="M418.0,914 V860.0 H1018.0 V806" fill="none" stroke="#c9cacd" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#wbah)"/><path d="M118.0,806 V914" fill="none" stroke="#c9cacd" stroke-width="1.6" marker-end="url(#wbah)"/><text x="-320" y="68" fill="#ececee" font-size="27" font-weight="500">1 · Signal and</text><text x="-320" y="102" fill="#ececee" font-size="27" font-weight="500">Clay table</text><text x="-320" y="258" fill="#ececee" font-size="27" font-weight="500">2 · Qualify</text><text x="-320" y="292" fill="#ececee" font-size="27" font-weight="500">and route</text><text x="-320" y="552" fill="#ececee" font-size="27" font-weight="500">3 · Hand-offs from</text><text x="-320" y="586" fill="#ececee" font-size="27" font-weight="500">the People table</text><text x="-320" y="938" fill="#ececee" font-size="27" font-weight="500">4 · Send and learn</text><text x="-320" y="972" fill="#ececee" font-size="27" font-weight="500">(not live yet)</text><text x="1484" y="554" fill="#cfd0d3" font-size="15">Clay Audiences</text><text x="1484" y="574" fill="#cfd0d3" font-size="15">+ Workflow</text><text x="1484" y="656" fill="#cfd0d3" font-size="15">n8n +</text><text x="1484" y="676" fill="#cfd0d3" font-size="15">Google Sheets</text><text x="1484" y="758" fill="#cfd0d3" font-size="15">HubSpot</text></svg></div>
+      <figcaption class="legend">
+        <span>Redrawn as vector from the Claude Whiteboard. Blue: the same 8-check rule in Clay, n8n and HubSpot. Orange: held or blocked. Outlined: designed, not live.</span>
+        <span>Counts: latest run, 2026-11-24 (Clay) and 2026-12-02 (n8n)</span>
+        <span><a href="https://claude.ai/artifact/4w5ABr8nKe7N5AXiP47KMH?sk=LEHCBx86lxxBWsu7ivedgg" target="_blank" rel="noopener">Open the full whiteboard</a></span>
+      </figcaption>
+    </figure>
+
+    <div class="stages">
+      <div class="stage">
+        <p class="tag">Lane 1 · Signal and Clay table</p>
+        <h3>Free search first, paid steps last</h3>
+        <p>Clay's Find People search pulls new joiners with the right titles, size, industry and country at no cost. Exclusions and gates are free formulas. Only people who pass them reach the two paid steps: company enrichment (1 credit per company, deduped on domain) and the AI role check (0.2 credits per row).</p>
+      </div>
+      <div class="stage">
+        <p class="tag">Lane 2 · Qualify and route</p>
+        <h3>One gate decides who is contactable</h3>
+        <p><span class="code">Ready to Contact?</span> is true only when all 8 checks pass. The title router splits them into cell A (mobility) and cell B (infrastructure), each with its own angle. The email waterfall runs only on contactable people in email markets, and <span class="code">Ready for Email?</span> also needs the email domain to match the company.</p>
+      </div>
+      <div class="stage">
+        <p class="tag">Lane 3 · Clay Audiences and Workflow</p>
+        <h3>A live queue for missing emails</h3>
+        <p>A routine loads every person into Audiences, matched on LinkedIn URL so a re-load updates rather than duplicates. A dynamic segment holds ready people with no email. A published Clay Workflow tries Wiza and Findymail on anyone who enters it, writes the result back, and the person leaves the segment.</p>
+      </div>
+      <div class="stage">
+        <p class="tag">Lane 3 · n8n and Google Sheets</p>
+        <h3>Route every lead, log every run</h3>
+        <p>A Clay HTTP column posts each row to an n8n webhook. n8n checks for missing data first and sends gaps to review, then routes on <span class="code">fit_score</span>: 100 when all 8 checks pass, otherwise capped at 69, so hot always means ready. Each run writes an audit line; hot leads post to Slack and failed writes send an email.</p>
+      </div>
+      <div class="stage">
+        <p class="tag">Lane 3 · HubSpot</p>
+        <h3>Stages move on what the buyer did</h3>
+        <p>Clay sends raw fields; HubSpot applies the rule itself, so the two can't drift. Workflow 1 moves passing Leads to MQL, sets the owner and creates a task due in 2 business days. A contact becomes SQL only when the buyer replies with interest, and Workflow 2 then opens the deal and moves them to Opportunity.</p>
+      </div>
+      <div class="stage">
+        <p class="tag">Lane 4 · Send and learn</p>
+        <h3>Ready, but deliberately not switched on</h3>
+        <p>Copy for both cells is approved (3 emails and a LinkedIn DM) and already rendered in Clay. The cadence runs over 10 days on email and manual LinkedIn. A reply on any channel stops both contacts at that company. Nothing sends until legal, partner-region and facts sign-off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">04 · The build</p>
+      <h2>Everything is in one repo</h2>
+      <p class="col">The repo is the Context OS: ICP, positioning, specs, build guides and a dated work log for every change. Clay, n8n and HubSpot links need a login to those workspaces, so the repo holds the exports and the measured results.</p>
+    </div>
+    <div class="links">
+      <a class="link" href="https://github.com/adboboye-create/hypergate-gtm-os" target="_blank" rel="noopener"><p class="eyebrow">Repo</p><b>hypergate-gtm-os</b><span>Context OS, specs, build logs, work log</span></a>
+      <a class="link" href="https://github.com/adboboye-create/hypergate-gtm-os/blob/main/output/campaigns/new-joiner-infra-mobility-180-days/workflow-spec.md" target="_blank" rel="noopener"><p class="eyebrow">Spec</p><b>Workflow spec and copy</b><span>Signals table, routing matrix, approved emails</span></a>
+      <a class="link" href="https://github.com/adboboye-create/hypergate-gtm-os/blob/main/output/campaigns/new-joiner-infra-mobility-180-days/clay-build/README.md" target="_blank" rel="noopener"><p class="eyebrow">Clay</p><b>Table, Audience and Workflow</b><span>Links, funnel, cost per column</span></a>
+      <a class="link" href="https://github.com/adboboye-create/hypergate-gtm-os/blob/main/context/docs/pipeline.md" target="_blank" rel="noopener"><p class="eyebrow">HubSpot</p><b>Buyer-led pipeline</b><span>Stages, MQL rule, both workflows, test results</span></a>
+      <a class="link" href="https://github.com/adboboye-create/hypergate-gtm-os/blob/main/tools/n8n/workflows/clay-to-sheet.json" target="_blank" rel="noopener"><p class="eyebrow">n8n</p><b>Clay to Sheet workflow</b><span>Export without credentials, plus run notes</span></a>
+      <a class="link" href="https://claude.ai/artifact/4w5ABr8nKe7N5AXiP47KMH?sk=LEHCBx86lxxBWsu7ivedgg" target="_blank" rel="noopener"><p class="eyebrow">Whiteboard</p><b>GTM system, as built</b><span>The full system map on Claude Whiteboard</span></a>
+    </div>
+    <div class="two">
+      <div class="stack">
+        <h3>What one email looks like</h3>
+        <p style="font-size:0.95rem;color:var(--muted)">Cell A, Email 1, as a recipient would see it. Sam and Acme Bank are illustrative values, not a real lead.</p>
+      </div>
+      <div class="email">
+        <p class="subj">Subject: sign-in on phones</p>
+        <p>Sam,</p>
+        <p>As the new Mobility Manager at Acme Bank, you're probably taking a fresh look at how the phones are set up.</p>
+        <p>If they run Android Enterprise, I'd guess staff type their domain password into each app, since it has no built-in Kerberos sign-in.</p>
+        <p>Hypergate gives Android phones native Kerberos sign-in to your own Active Directory, like your Windows PCs, with no extra servers and no cloud broker.</p>
+        <p>Is phone sign-in part of what you're looking at?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">05 · What worked and what broke</p>
+      <h2>126 people in, 26 sendable out</h2>
+      <p class="col">Read from Clay on 2026-11-24, after three pulls (UK, Switzerland, Germany, Canada, France). Bars are to scale.</p>
+    </div>
+
+    <div class="funnel" role="list" aria-label="Funnel from search to sendable email">
+      <div class="frow" role="listitem"><p class="lbl">New in role<small>the search only returns new joiners</small></p><div class="track"><div class="bar" style="width:100%"></div></div><p class="v">126</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Company gates pass<small>size, industry, not excluded</small></p><div class="track"><div class="bar" style="width:89.7%"></div></div><p class="v">113</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Eligible for the AI check<small>all free gates, not a DPO</small></p><div class="track"><div class="bar" style="width:57.1%"></div></div><p class="v">72</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Ready to Contact<small>cell A 8, cell B 45</small></p><div class="track"><div class="bar" style="width:42.1%"></div></div><p class="v">53</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Email market, not public sector<small>the waterfall runs on these</small></p><div class="track"><div class="bar" style="width:29.4%"></div></div><p class="v">37</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Email found<small>78% of 37</small></p><div class="track"><div class="bar" style="width:23%"></div></div><p class="v">29</p></div>
+      <div class="frow" role="listitem"><p class="lbl">Ready for Email<small>domain matches the company</small></p><div class="track"><div class="bar end" style="width:20.6%"></div></div><p class="v">26</p></div>
+      <p class="fnote">The other 27 ready people are LinkedIn only (Canada, public sector, no email found) or in review. Status across all 126: held 61, ready to send 26, LinkedIn only 24, dropped 12, email domain in review 3.</p>
+    </div>
+
+    <div class="two">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Clay cost (net credits)</th><th class="r">Credits</th><th class="r">Per unit</th></tr></thead>
+          <tbody>
+            <tr><td>Enrich company, 111 companies</td><td class="r">110</td><td class="r">1.0</td></tr>
+            <tr><td>A1 AI role check, 73 runs</td><td class="r">~14.6</td><td class="r">0.2</td></tr>
+            <tr><td>Email waterfall, 69 emails found</td><td class="r">~186</td><td class="r">~2.7</td></tr>
+            <tr><td>Audiences email workflow, 8 runs</td><td class="r">~15</td><td class="r">~1.9</td></tr>
+            <tr class="total"><td>Per Ready to Contact (53)</td><td class="r"></td><td class="r">~5.9</td></tr>
+            <tr class="total"><td>Per Ready for Email (26)</td><td class="r"></td><td class="r">~12.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Hand-off results</th><th class="r">Count</th></tr></thead>
+          <tbody>
+            <tr><td>n8n: rows routed to the sheet, no duplicates</td><td class="r">126</td></tr>
+            <tr><td>n8n: hot / other / review</td><td class="r">39 / 30 / 57</td></tr>
+            <tr><td>HubSpot: test contacts expected to reach MQL, and did</td><td class="r">41 of 41</td></tr>
+            <tr><td>HubSpot: expected to fail, and stayed Lead</td><td class="r">6 of 6</td></tr>
+            <tr><td>HubSpot: AI unclear, set to Needs review</td><td class="r">1 of 1</td></tr>
+            <tr><td>Audiences workflow: email found and verified</td><td class="r">1 of 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="fnote col">The table total is about 311 credits from Clay's per-cell data, or about 320 from balance readings, which also count re-runs and deleted duplicate rows. Plus 15 for the Audiences workflow.</p>
+
+    <h3>What worked</h3>
+    <ul class="clean col">
+      <li><b>Free gates before paid steps.</b> 59 rows had an email after the first run, but only 18 were sendable. Moving the market and role gates in front of the waterfall stopped paying for emails we could never use. The second pull, with every gate in place, cost about 14 credits for 6 new mobility contacts.</li>
+      <li><b>One rule in three tools.</b> Clay's gate, n8n's <span class="code">fit_score</span> and HubSpot's MQL workflow all use the same 8 checks. HubSpot matched Clay on all 48 test contacts.</li>
+      <li><b>Missing data never gets a score.</b> n8n checks for gaps first. A score of "high", an empty email with a score of 90, and an empty body all went to review with the reason written out.</li>
+      <li><b>Prove on one row, then scale.</b> Every paid column ran on 1 to 3 rows I could judge before running the rest.</li>
+    </ul>
+
+    <h3>What broke and what I changed</h3>
+    <div class="broke">
+      <div class="bk"><div><h3>Duplicate companies on the first run</h3><p>77 company rows with no dedupe, 7 domains twice or more. About 7 credits went on enriching duplicates.</p></div><p class="fix">Dedupe on Company Domain, delete the 8 duplicates, gate enrichment on a domain being present.</p></div>
+      <div class="bk"><div><h3>The AI passed a master-data analyst</h3><p>"MDM & RDM Analyst" came back as mobile_endpoint. In that title MDM means master data management.</p></div><p class="fix">A prompt rule: MDM next to data words is not_relevant. The row re-ran and dropped. A second rule made architects infrastructure in any industry.</p></div>
+      <div class="bk"><div><h3>Google dropped 79 of 125 rows</h3><p>A bulk send from Clay hit Google's write quota. Clay saw a 200 for every row because the webhook answers before the sheet write.</p></div><p class="fix">Retry on fail, about 10 rows a minute, count sheet rows after each send, and a Runs tab plus email alert for every failed write.</p></div>
+      <div class="bk"><div><h3>Every audit line written three times</h3><p>An output field named <span class="code">error</span> plus Retry On Fail made n8n treat each write as failed and retry it.</p></div><p class="fix">Renamed it <span class="code">error_message</span>; the rule is now in the n8n CLAUDE.md.</p></div>
+      <div class="bk"><div><h3>HubSpot made a non-fit contact an Opportunity</h3><p>Workflow 2 triggers on SQL without checking fit. A test contact in Germany, set to SQL by hand, got a deal.</p></div><p class="fix">Contact set back to Lead. The SQL trigger now also requires ICP Fit is Meets Criteria, the test deal is deleted, and contacts that fail are marked Lead status Unqualified.</p></div>
+      <div class="bk"><div><h3>The segment trigger didn't fire</h3><p>Two people entered the Audiences segment after a reload, and the published workflow didn't start within 5 minutes.</p></div><p class="fix">Ran it on them by hand. Whether another workflow's write fires the trigger is still unconfirmed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">06 · What I'd do next</p>
+      <h2>Stack a stronger signal on the same pipeline</h2>
+    </div>
+    <ol class="next col">
+      <li><p><b>Stack the new-joiner signal with a stronger one.</b> My signal matrix ranks public tenders, job posts naming an EMM change or Android Enterprise, and job posts naming NTLM or Kerberos above new joiners. Each is a new source feeding the same gates, routing, Audiences, n8n and HubSpot steps. A new joiner at an account that is also hiring for an Intune migration is a far better lead than either alone.</p></li>
+      <li><p><b>Make hot mean sendable.</b> n8n marks 39 rows hot because they have an email, but only 26 pass Clay's stricter Ready for Email gate. Sending <span class="code">Ready for Email?</span> to n8n would make hot and sendable the same list. In HubSpot, roll the fixed start-date cut-off forward each month.</p></li>
+      <li><p><b>Run the monthly pull unattended.</b> The logic is proven in the table. Next, schedule the search, send results to Audiences, and move the gates into Clay Workflows, so a new joiner flows through without anyone pressing run.</p></li>
+      <li><p><b>Clear the send blockers, then measure.</b> Legal sign-off on the compliance brief, Hypergate's answer on partner regions, approval of the facts file, the 9 customer domains in the exclusions list, and the sequencer (EmailBison is my recommendation). Then track reply rate per cell, write each week's learnings back into the Context OS, and cut the cell that doesn't earn replies.</p></li>
+      <li><p><b>Widen volume where it's thin.</b> Cell A has only 8 contacts. The United States is in scope but not yet pulled (234 matches in a live search), and the 5,000-staff cap leaves out organisations the size of some named customers.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Designed and built by Adeyemi Boboye for Treford GTM Engineering Bootcamp. Demo project. Not affiliated with, endorsed by or speaking for Hypergate or Papers AG. No emails were sent and no real prospect is named on this page.</p>
+    <p>Stack: Clay (table, Audiences, Workflows), n8n Cloud, Google Sheets, Slack, HubSpot, Claude Code. Sources for every figure are in the repo's work log and build READMEs.</p>
+  </div>
+</footer>
+
+</body>
+</html>

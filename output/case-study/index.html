@@ -186,7 +186,7 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">GTM system case study · Demo project · December 2026</p>
+    <p class="eyebrow">GTM system case study by Adeyemi Boboye for Treford GTM Engineering Bootcamp</p>
     <h1>New-Joiner Signal Engine</h1>
     <p class="lede">An outbound system for <strong>Hypergate</strong>, which sells Kerberos single sign-on for managed Android and iOS phones. It finds people who just took over mobility or infrastructure at a regulated organisation, qualifies them with free gates and one AI check, and hands them to <strong>Clay Audiences, n8n and HubSpot</strong> with the same rule everywhere.</p>
     <div class="stats" role="list">
@@ -259,6 +259,26 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 
         </tbody>
       </table>
     </div>
+    <div class="stack">
+      <h3>Countries: who was found and how they can be contacted</h3>
+      <p class="col" style="font-size:0.95rem;color:var(--muted)">Nobody has been contacted yet (0 sent). This is where the 126 people found by the search are based, and what the market rule <span class="code">G3</span> allows for each country.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Country</th><th class="r">People found</th><th>Channel allowed</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>United Kingdom</td><td class="r">62</td><td>Email and LinkedIn</td><td>Opt-out for corporate addresses (PECR), with sender ID and opt-out</td></tr>
+          <tr><td>Canada</td><td class="r">20</td><td>LinkedIn only</td><td>CASL: guessed emails don't count as implied consent</td></tr>
+          <tr><td>Germany</td><td class="r">19</td><td><span class="code held">Held</span></td><td>B2B email is opt-in, and courts treat LinkedIn messages as email</td></tr>
+          <tr><td>Switzerland</td><td class="r">19</td><td>Email and LinkedIn</td><td>Individual, low-volume emails only; legal still to confirm</td></tr>
+          <tr><td>France</td><td class="r">6</td><td>Email and LinkedIn</td><td>Opt-out for professionals when the message relates to their job</td></tr>
+          <tr><td>United States</td><td class="r">0</td><td>Email and LinkedIn</td><td>CAN-SPAM opt-out; in scope but not yet pulled (234 matches in a live search)</td></tr>
+          <tr><td>Austria</td><td class="r">0</td><td><span class="code held">Held</span></td><td>B2B email is opt-in</td></tr>
+          <tr class="total"><td>Total</td><td class="r">126</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fnote col">Counts from Clay on 2026-11-24: two pulls of 87 (UK 50, Canada 17, Germany 12, Switzerland 8) plus a third of 39 (UK 12, Switzerland 11, Germany 7, France 6, Canada 3). Channel rules come from the compliance brief for legal in the repo, which is research, not legal advice.</p>
     <div class="two">
       <div class="panel">
         <p class="eyebrow">Cell A · Mobility · champion</p>
@@ -419,7 +439,7 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 
       <div class="bk"><div><h3>The AI passed a master-data analyst</h3><p>"MDM & RDM Analyst" came back as mobile_endpoint. In that title MDM means master data management.</p></div><p class="fix">A prompt rule: MDM next to data words is not_relevant. The row re-ran and dropped. A second rule made architects infrastructure in any industry.</p></div>
       <div class="bk"><div><h3>Google dropped 79 of 125 rows</h3><p>A bulk send from Clay hit Google's write quota. Clay saw a 200 for every row because the webhook answers before the sheet write.</p></div><p class="fix">Retry on fail, about 10 rows a minute, count sheet rows after each send, and a Runs tab plus email alert for every failed write.</p></div>
       <div class="bk"><div><h3>Every audit line written three times</h3><p>An output field named <span class="code">error</span> plus Retry On Fail made n8n treat each write as failed and retry it.</p></div><p class="fix">Renamed it <span class="code">error_message</span>; the rule is now in the n8n CLAUDE.md.</p></div>
-      <div class="bk"><div><h3>HubSpot made a non-fit contact an Opportunity</h3><p>Workflow 2 triggers on SQL without checking fit. A test contact in Germany, set to SQL by hand, got a deal.</p></div><p class="fix">Contact set back to Lead. Still open: add "ICP Fit is Meets Criteria" to the trigger and delete the test deal in the HubSpot UI.</p></div>
+      <div class="bk"><div><h3>HubSpot made a non-fit contact an Opportunity</h3><p>Workflow 2 triggers on SQL without checking fit. A test contact in Germany, set to SQL by hand, got a deal.</p></div><p class="fix">Contact set back to Lead. The SQL trigger now also requires ICP Fit is Meets Criteria, the test deal is deleted, and contacts that fail are marked Lead status Unqualified.</p></div>
       <div class="bk"><div><h3>The segment trigger didn't fire</h3><p>Two people entered the Audiences segment after a reload, and the published workflow didn't start within 5 minutes.</p></div><p class="fix">Ran it on them by hand. Whether another workflow's write fires the trigger is still unconfirmed.</p></div>
     </div>
   </div>
@@ -433,7 +453,7 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 
     </div>
     <ol class="next col">
       <li><p><b>Stack the new-joiner signal with a stronger one.</b> My signal matrix ranks public tenders, job posts naming an EMM change or Android Enterprise, and job posts naming NTLM or Kerberos above new joiners. Each is a new source feeding the same gates, routing, Audiences, n8n and HubSpot steps. A new joiner at an account that is also hiring for an Intune migration is a far better lead than either alone.</p></li>
-      <li><p><b>Make hot mean sendable.</b> n8n marks 39 rows hot because they have an email, but only 26 pass Clay's stricter Ready for Email gate. Sending <span class="code">Ready for Email?</span> to n8n would make hot and sendable the same list. In HubSpot, add the fit check to the SQL trigger and roll the fixed start-date cut-off forward each month.</p></li>
+      <li><p><b>Make hot mean sendable.</b> n8n marks 39 rows hot because they have an email, but only 26 pass Clay's stricter Ready for Email gate. Sending <span class="code">Ready for Email?</span> to n8n would make hot and sendable the same list. In HubSpot, roll the fixed start-date cut-off forward each month.</p></li>
       <li><p><b>Run the monthly pull unattended.</b> The logic is proven in the table. Next, schedule the search, send results to Audiences, and move the gates into Clay Workflows, so a new joiner flows through without anyone pressing run.</p></li>
       <li><p><b>Clear the send blockers, then measure.</b> Legal sign-off on the compliance brief, Hypergate's answer on partner regions, approval of the facts file, the 9 customer domains in the exclusions list, and the sequencer (EmailBison is my recommendation). Then track reply rate per cell, write each week's learnings back into the Context OS, and cut the cell that doesn't earn replies.</p></li>
       <li><p><b>Widen volume where it's thin.</b> Cell A has only 8 contacts. The United States is in scope but not yet pulled (234 matches in a live search), and the 5,000-staff cap leaves out organisations the size of some named customers.</p></li>
@@ -443,7 +463,7 @@ footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 
 
 <footer>
   <div class="wrap">
-    <p>Demo project for a GTM course. Not affiliated with, endorsed by or speaking for Hypergate or Papers AG. No emails were sent and no real prospect is named on this page.</p>
+    <p>Designed and built by Adeyemi Boboye for Treford GTM Engineering Bootcamp. Demo project. Not affiliated with, endorsed by or speaking for Hypergate or Papers AG. No emails were sent and no real prospect is named on this page.</p>
     <p>Stack: Clay (table, Audiences, Workflows), n8n Cloud, Google Sheets, Slack, HubSpot, Claude Code. Sources for every figure are in the repo's work log and build READMEs.</p>
   </div>
 </footer>

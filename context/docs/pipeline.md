@@ -64,11 +64,11 @@ The workflow writes the result to `ICP Fit Updated`:
 - **Branch (if/then):** the 7 rows above.
   - **Meets Criteria:** set `ICP Fit Updated` = Meets Criteria; set Lifecycle stage = Marketing Qualified Lead; set Contact owner = Adeyemi Boboye; create task "Send Email 1 or LinkedIn connect (new-joiner)", assigned to the contact owner, due in 2 business days.
   - **Needs review** (`Role focus (AI)` = unclear, other rows pass): set `ICP Fit Updated` = Needs review.
-  - **None met:** set `ICP Fit Updated` = Doesn't meet criteria.
+  - **None met:** set `ICP Fit Updated` = Doesn't meet criteria; set Lead status = Unqualified (added 2026-12-03 after reviewer feedback, so who didn't fit can be reported). The 6 failed test contacts were set to Unqualified through the MCP on 2026-12-03.
 
 ## SQL to deal (Workflow 2)
 
-`Hypergate ·Clay Lead SQL → Deal` (contact-based, ID 81601555, live since 2026-11-30): when the owner sets a contact in `Hypergate Lead` to SQL, it creates a deal named after the contact's Company Name in `Hypergate- Mid Market` / `Discovery Held`, owner = contact owner, linked to the contact and its company, then sets the contact to Opportunity. It branches on the contact's `Company size` (company `Number of employees` is empty in HubSpot).
+`Hypergate ·Clay Lead SQL → Deal` (contact-based, ID 81601555, live since 2026-11-30): when the owner sets a contact in `Hypergate Lead` with `ICP Fit Updated` = Meets Criteria to SQL (fit check added 2026-12-03), it creates a deal named after the contact's Company Name in `Hypergate- Mid Market` / `Discovery Held`, owner = contact owner, linked to the contact and its company, then sets the contact to Opportunity. It branches on the contact's `Company size` (company `Number of employees` is empty in HubSpot).
 
 | Company size | Deal amount (annual, USD) |
 |---|---|
@@ -81,7 +81,7 @@ The workflow writes the result to `ICP Fit Updated`:
 
 Tested 2026-11-30 on Charlie Kay (501-1,000): one deal, Discovery Held, linked to contact and company, contact moved to Opportunity. No reply was logged first, so this is a stage test, not a real SQL.
 
-**Known gap (2026-11-30):** the trigger does not check fit. Konrad Hosemann (Germany, Doesn't meet criteria) was set to SQL by hand and the workflow made him an Opportunity with deal "Solaris SE" (ID 549766086882, USD 6,300). The user first chose to keep this as is; later the same day, on "fix it yourself", Konrad Hosemann's lifecycle was set back to Lead through the MCP. The Solaris SE deal still exists and the trigger is unchanged. Recommended fix in the HubSpot UI: add `ICP Fit Updated` is Meets Criteria to the trigger, and delete the Solaris SE deal (the HubSpot MCP cannot delete).
+**Known gap (2026-11-30):** the trigger does not check fit. Konrad Hosemann (Germany, Doesn't meet criteria) was set to SQL by hand and the workflow made him an Opportunity with deal "Solaris SE" (ID 549766086882, USD 6,300). The user first chose to keep this as is; later the same day, on "fix it yourself", Konrad Hosemann's lifecycle was set back to Lead through the MCP. The Solaris SE deal still exists and the trigger is unchanged. Recommended fix in the HubSpot UI: add `ICP Fit Updated` is Meets Criteria to the trigger, and delete the Solaris SE deal (the HubSpot MCP cannot delete). **Fixed 2026-12-03:** the user added `ICP Fit Updated` is Meets Criteria to the trigger in the HubSpot UI (saved without enrolling existing contacts) and deleted the Solaris SE deal (in the recycle bin for 90 days). Checked through the MCP: one deal left, Nottingham Building Society.
 
 ## Test records (in HubSpot since 2026-11-29)
 
