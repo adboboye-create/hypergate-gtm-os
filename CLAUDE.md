@@ -90,7 +90,7 @@ From `bolaji-ships/gtm-starter-kit`. Method docs they read live in `knowledge-ba
 ## Tools
 
 - GTM stack: to confirm with the team.
-- Notion: read-only mirror of `context/` and `output/` (research excluded) at "[Hypergate] GTM OS": https://app.notion.com/p/4171b751cd34815fbd5fdc942beddaf4 (private page, mirrored 2026-11-13). GitHub stays the source of truth; re-sync after changes. Connected through the project `notion` MCP in `.mcp.json`.
+- Notion: read-only mirror of `context/`, `output/` and `build-log/` (research excluded) at "[Hypergate] GTM OS": https://app.notion.com/p/4171b751cd34815fbd5fdc942beddaf4 (private page, mirrored 2026-11-13). GitHub stays the source of truth; re-sync after changes. Connected through the project `notion` MCP in `.mcp.json`.
 - HubSpot: official `hubspot` MCP server (https://mcp.hubspot.com, OAuth), in this project's local Claude Code config (`~/.claude.json`, not in Git). EU1 data hosting. See `tools/hubspot/README.md`.
 - n8n: workflow automation, built as JSON in `tools/n8n/workflows/`. Instance URL and API key not set yet (see `tools/n8n/README.md`).
 - `tools/rex/`: unofficial Python SDK for working inside Clay with your own browser session. Start with `GETTING_STARTED.md`.
