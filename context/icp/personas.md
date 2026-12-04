@@ -71,7 +71,7 @@ Built only from `context/docs/research/` (checked 2026-11-13). The source keys a
 
 What the four have in common: end-user and workplace technology sits under one IT head, and security is a separate function. The people Hypergate names are security admins and security engineers, so security-side people choose the tool, but the budget for it most likely sits with the head of IT. INF.
 
-**How to confirm:** ask on every first call "Who signs off new mobile tools, and from which budget?" and log the answer on the deal; ask Hypergate sales who signed their last five deals. Change this section when three answers agree.
+**How to confirm:** ask on every first call "Who signs off new mobile tools, and from which budget?" and log the answer on the deal in the HubSpot deal properties `Who signs (role)` and `Budget line` (added 2026-12-04, see [pipeline.md](../docs/pipeline.md)); ask Hypergate sales who signed their last five deals. Change this section when three answers agree.
 
 **Top three pains** (no buyer quotes exist; these are Hypergate's words)
 
