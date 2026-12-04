@@ -69,7 +69,7 @@ Full detail is in [personas.md](personas.md).
 | Role | Who | Evidence strength |
 |---|---|---|
 | Champion | Mobility / EMM / security admin who runs the device fleet | Medium: named customer contact (CU §3.3) plus the technical blog's audience (VO §9, INF) |
-| Economic buyer | **Unknown.** The research does not say who signs | Weak: open question |
+| Economic buyer | **Working hypothesis (2026-12-04):** head of IT (CIO, IT director or equivalent); CISO as co-approver. Not confirmed ([personas.md](personas.md) §2) | Weak: org charts of 4 customers, no purchase evidence |
 | Influencer | Identity / AD / platform security engineering, in-house Android developers, business project lead | Medium: named contacts (CU §3.1, §3.2) plus Microsoft change pressure (SG S5 to S7) |
 
 ## 5. Engagement readiness
@@ -118,7 +118,7 @@ Full detail is in [personas.md](personas.md).
 ## Open questions
 
 1. Minimum company size or device count, deal size, pricing unit (per user or per device): unknown (CO §8).
-2. Economic buyer title and budget line: not in the research.
+2. Economic buyer title and budget line: not in the research. Working hypothesis since 2026-12-04: head of IT, CISO as co-approver ([personas.md](personas.md) §2). Confirm on first calls.
 3. Which segment wins most often: there is no win/loss data, and today's customer count is unknown (CO §9, "Gaps").
 4. Whether the six logo-only customers are current, and which product they use (CU "Gaps").
 5. Healthcare, retail and logistics fit: only mentioned in the Knox post (SG S3). Imprivata is adjacent in healthcare (CP §3.11).

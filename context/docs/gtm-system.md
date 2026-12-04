@@ -222,7 +222,7 @@ Size is **not** a gate. There is no evidence for a minimum (icp.md open question
 |---|---|---|
 | Champion (contact first) | Mobility / EMM / MDM / EUC engineer or manager, Security Administrator, mobile device management lead | W1: add file services / infrastructure. W4: add field operations IT |
 | Influencer | Identity / Active Directory / PKI engineer, platform security engineering | W2: add Android / mobile app development lead (SDK) |
-| Economic buyer (test thread) | Head of EUC / mobility, CISO, CIO. **Hypotheses only** (personas.md §2) | One per account, tagged `eb_test`, so step 11 can learn who engages |
+| Economic buyer (test thread) | Head of IT first (CIO, IT director, head of IT infrastructure); CISO as second test; head of EUC in very large accounts. **Working hypothesis** (personas.md §2) | One per account, tagged `eb_test`, so step 11 can learn who engages |
 
 **Decisions**
 

@@ -2,7 +2,7 @@
 
 Status: v0.1, 2026-11-13. Built only from `context/docs/research/`. Citations use the short form `file.md §section`, all in that folder. INFERRED marks our reading, not a source fact.
 
-Personas are taken from the roles that appear in the research (customer quote givers, blog audience, SDK readers). The economic buyer (who signs) is not named in any source: unknown, flagged.
+Personas are taken from the roles that appear in the research (customer quote givers, blog audience, SDK readers). The economic buyer (who signs) is not named in any source. Working hypothesis since 2026-12-04: head of IT (CIO or equivalent), CISO as co-approver ([personas.md](../icp/personas.md) §2).
 
 ## 1. Mobility / EMM administrator (champion)
 
@@ -50,6 +50,6 @@ Evidence for the role: Lukas Landsberg, "Project Manager Business Performance", 
 
 ## Gaps
 
-- Economic buyer title, budget owner and price: unknown (company.md §8, Gaps).
+- Economic buyer title and budget owner: working hypothesis only, head of IT (personas.md §2). Price: unknown (company.md §8, Gaps).
 - No quantified outcome in any story (customers.md, Gaps). Do not add figures.
 - No Hypergate Files customer story, so Files proof is product claims only (customers.md, Gaps).

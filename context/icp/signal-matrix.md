@@ -45,9 +45,9 @@ Scores: **Fit** = product-market fit, **Density** = number of programmable signa
 
 ## 1b. Angle per cell
 
-Angles describe the buyer's situation in their terms. They are all INFERRED hypotheses: no buyer has confirmed any of them. The economic buyer is unconfirmed (personas.md §2), so treat that column as the weakest. The evidence each angle leans on is in brackets.
+Angles describe the buyer's situation in their terms. They are all INFERRED hypotheses: no buyer has confirmed any of them. The economic buyer is a working hypothesis (head of IT, CISO co-approves; personas.md §2), so treat that column as the weakest. The evidence each angle leans on is in brackets.
 
-| Segment | Champion: mobility / EMM admin | Economic buyer (unconfirmed): CIO, CISO or head of EUC | Influencer: identity / AD engineering, app developers |
+| Segment | Champion: mobility / EMM admin | Economic buyer (hypothesis): head of IT / CIO, CISO co-approves | Influencer: identity / AD engineering, app developers |
 |---|---|---|---|
 | **S1 Banking** | Bankers on Android work profile still type their AD password into each internal app. Kerberos sign-in through the EMM you already run, no gateway server [Jefferies CU §3.1; VO §4] | DORA Art. 9(4)(d) asks for strong authentication. Keep mobile sign-in on your own AD instead of a cloud broker [MK §3.2; CP §1. DORA as a buying trigger is unproven, ICP open question 6] | NTLMv1 SSO is enforced since 13 Oct 2026 and network NTLM is next. Mobile paths to SharePoint and file shares often still run on NTLM [MK §1.1, §1.2; SG S5] |
 | **S2 Police** | Officers on Android get one sign-in to the intranet and police apps, inside the MobileIron or Intune setup you already run [York CU §3.3] | Officer sign-in stays on your own AD, with no cloud identity provider in the path [SG S4; CP §1] | Kerberos to local AD on Android Enterprise, which Android does not do natively. AES by default after the RC4 removal [CU §3.3; SG S6] |
@@ -224,7 +224,7 @@ Other tracker columns (Campaigns, Campaign Status, Launch Date, Campaign Name, I
 
 # Open questions and checks before building
 
-1. **Economic buyer:** who signs and from which budget (personas.md §2). The economic-buyer angles stay hypotheses until then.
+1. **Economic buyer:** working hypothesis since 2026-12-04 is the head of IT, with the CISO as co-approver (personas.md §2). Who signs and from which budget is still unconfirmed, so the economic-buyer angles stay hypotheses.
 2. **Procurement rules:** can Hypergate or its partners contact a buyer while a tender is open, per country? Affects how W1 runs.
 3. **HG Insights / Sumble coverage:** do they detect Ivanti EPMM, Workspace ONE, BlackBerry UEM, SOTI? Test in a Clay sandbox before paying 8 credits per lookup [DS].
 4. **Snippet-only evidence:** re-check the "snippet" examples and unread tender PDFs (SID Sachsen, ZIT-BB, Swissgrid, Polizei Sachsen) on the source portals before any outreach.

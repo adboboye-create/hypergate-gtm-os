@@ -20,7 +20,7 @@ Root files: `CLAUDE.md` (this file), `README.md` (what the repo is), `.gitignore
 - `.claude/skills/`: reusable Claude skills for repeat GTM tasks, one folder per skill (see Skills below). Read when a task matches a skill.
 - `context/icp/`: ideal customer profiles and buyer personas. Read before any targeting, list building or copy.
   - `context/icp/icp.md`: five-layer ICP (firmographic, technographic, intent signals, persona, engagement readiness), not-a-fit list and open questions.
-  - `context/icp/personas.md`: champion (mobility/EMM admin), economic buyer (unconfirmed) and influencer (identity/security engineering), with pains, triggers and objections.
+  - `context/icp/personas.md`: champion (mobility/EMM admin), economic buyer (working hypothesis: head of IT, CISO co-approves) and influencer (identity/security engineering), with pains, triggers and objections.
   - `context/icp/signal-matrix.md`: signal matrix v0.1 (work in progress): industry segments x personas with angles, scored signals, top five signals to build first, workflow tracker.
 - `context/positioning/`: positioning, category, competitors and differentiators. Read before any messaging or competitive work.
   - `context/positioning/value-proposition.md`: job, pain, gain and proof for each persona.

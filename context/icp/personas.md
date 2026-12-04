@@ -53,12 +53,25 @@ Built only from `context/docs/research/` (checked 2026-11-13). The source keys a
 
 ---
 
-## 2. Economic buyer: unconfirmed
+## 2. Economic buyer: working hypothesis, head of IT (checked 2026-12-04)
 
 | | |
 |---|---|
-| **Job titles** | **Unknown.** No source says who approved a purchase. Hypotheses only: CIO, CISO or head of EUC/mobility (SG "no evidence found", INF). The most senior named customer contact is a VP of platform security engineering (Mittul Mehta, Jefferies, CU §3.1), but his role in the purchase is not stated |
+| **Job titles** | **Working hypothesis, not confirmed:** the head of IT who owns the EMM and Active Directory budget. The title depends on the organisation: CIO, IT director, head of IT infrastructure, or in the public sector a director or deputy chief over the IT unit. **CISO is a co-approver, not the signer**, when the trigger is security or compliance (NTLM phase-out, DORA, NIS2). In very large accounts (Jefferies size) the head of end-user computing may hold the budget for the CIO. No source says who approved a Hypergate purchase; see the evidence check below |
 | **Measured on** | Not in the research. Hypergate pitches support cost ("Reduce your support costs", VO §4), no added infrastructure cost (VO §4), control and sovereignty (VO §4) and regulatory strong authentication (DORA Art. 9, NIS2 Art. 21, MK §3). Treat these as hypotheses |
+
+**Evidence check (2026-12-04).** For four customers, who owns IT according to public pages, next to the contact Hypergate names. LinkedIn profiles need a login and were not read; these are official pages and press. This shows where the IT budget sits, not who signed for Hypergate.
+
+| Customer | Who owns IT (public source) | Contact Hypergate names | Reading |
+|---|---|---|---|
+| Jefferies (bank, US) | A CIO, Vikram Dewan (Business Wire, 2022: https://businesswire.com/news/home/20220523006019/en/Jefferies-Selects-AWS-to-Optimize-the-Firm%E2%80%99s-Global-Operations-and-Accelerate-Technological-Innovation). Security sits with a CTO and global head of information security (NYU page, may be dated: https://engineering.nyu.edu/advisory-council/ramin-safai). A job post names a "CIO of Global Corporate Technology" (https://www.career.com/job/jefferies/global-head-of-loans-technology/j202605092341473267538) | Mittul Mehta, VP platform security engineering (CU §3.1) | The contact is in security engineering; workplace tools likely sit in corporate technology under a CIO |
+| Suva (insurer, Switzerland) | The executive board member for Finance and IT (Alexander Kohler since 1 July 2026), with a CIO below (title used for Stefan Scherrer from 2016) (https://www.suva.ch/de-ch/ueber-uns/die-suva/governance-und-organisation/geschaeftsleitung-der-suva; https://www.netzwoche.ch/news/2015-12-11/suva-ernennt-stefan-scherrer-zum-cio) | None (logo only) | IT budget sits with the board member for finance and IT, run by a CIO |
+| York Regional Police (Canada) | Technology Services sits in the Support Branch under the Deputy Chief of Support (org chart, undated: https://www.yrp.ca/en/about/resources/Organizational-Chart.pdf; https://www.yrp.ca/en/about/executive-leadership-team.asp) | Pierre Hanlon, Security Administrator (CU §3.3) | The contact is an admin; the signer is likely the deputy chief or the IT head under them, not a CISO |
+| European Court of Auditors (EU) | Directorate of Information, Workplace and Innovation; information security is a separate ISO team (https://www.eca.europa.eu/ECAPublications/AAR-2025-SG/AAR-2025-SG_EN.pdf) | None (logo only) | Workplace technology has its own IT directorate; security governs but does not own it |
+
+What the four have in common: end-user and workplace technology sits under one IT head, and security is a separate function. The people Hypergate names are security admins and security engineers, so security-side people choose the tool, but the budget for it most likely sits with the head of IT. INF.
+
+**How to confirm:** ask on every first call "Who signs off new mobile tools, and from which budget?" and log the answer on the deal; ask Hypergate sales who signed their last five deals. Change this section when three answers agree.
 
 **Top three pains** (no buyer quotes exist; these are Hypergate's words)
 
@@ -116,7 +129,7 @@ Built only from `context/docs/research/` (checked 2026-11-13). The source keys a
 
 ## Open questions
 
-1. Who signs, and from which budget? Interview the York Regional Police, Maersk/Noble and Jefferies contacts, or check with Hypergate sales.
+1. Who signs, and from which budget? Working hypothesis since 2026-12-04: head of IT, CISO as co-approver (§2). Confirm on first calls or with Hypergate sales.
 2. The real objections, in the buyer's words. There are no call notes or reviews in the research (Capterra and G2 were blocked, CU §5).
 3. What KPIs each persona is actually measured on.
 4. Is there a separate persona for Hypergate Files buyers? No Files case study exists (CU "Gaps").
